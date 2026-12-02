@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lilly Games</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: linear-gradient(160deg, #fdf3e3, #ffe3ec 55%, #dbeafe);
+    color: #26324d;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  header { text-align: center; padding: 42px 20px 6px; }
+  header h1 { margin: 0; font-size: clamp(30px, 6vw, 46px); color: #7c2d52; }
+  header .subtitle { margin: 10px 0 0; font-size: clamp(15px, 3vw, 19px); color: #5b6b8c; }
+  main {
+    width: min(1020px, 100%);
+    padding: 26px 18px 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: #ffffffd9;
+    border: 2px solid #f3c6d8;
+    border-radius: 22px;
+    padding: 26px 22px;
+    text-align: center;
+    box-shadow: 0 8px 26px #7c2d5222;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .card .icon { font-size: 52px; line-height: 1; }
+  .card img.cover { width: 100%; max-width: 240px; border-radius: 16px; box-shadow: 0 6px 18px #26324d33; }
+  .card h2 { margin: 0; font-size: 23px; color: #26324d; }
+  .card p { margin: 0; line-height: 1.55; color: #5b6b8c; flex: 1; }
+  .card a {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 13px 34px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ffb347, #ff7eb6);
+    color: #26324d;
+    font-weight: 800;
+    font-size: 18px;
+    text-decoration: none;
+  }
+  .card a:hover { filter: brightness(1.06); }
+  .ad-strip {
+    width: min(1020px, calc(100% - 36px));
+    margin: 22px 18px 0;
+    padding: 16px;
+    border: 2px dashed #b6c3dd;
+    border-radius: 14px;
+    text-align: center;
+    color: #8a97b5;
+    font-size: 14px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    background: #ffffff80;
+  }
+  footer { padding: 20px; text-align: center; color: #5b6b8c; font-size: 15px; }
+  footer .counter {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 6px 14px;
+    border: 1px solid #f3c6d8;
+    border-radius: 20px;
+    background: #ffffffb3;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎮 Lilly Games</h1>
+  <p class="subtitle">Igrice za opuštanje i dobru zabavu — small games to relax and enjoy.</p>
+</header>
+
+<main>
+  <section class="card">
+    <img class="cover" src="treasure-cover.png" alt="Catch the Treasure — pirate treasure cover art">
+    <h2>Catch the Treasure</h2>
+    <p>Slide your basket left and right and catch the falling treasure — coins, gems and surprises. Just watch out for the bombs!</p>
+    <a href="catch-the-treasure.html">Play</a>
+  </section>
+
+  <section class="card">
+    <div class="icon">➰🏹</div>
+    <h2>Twisted Arrows</h2>
+    <p>A tangle of arrows, one on top of another. Tap the tips and remove them in the right order to free them all and clear the level.</p>
+    <a href="twisted-arrows.html">Play</a>
+  </section>
+
+  <section class="card">
+    <img class="cover" src="bubbles-cover.png" alt="Bubbles &amp; Diamonds — winter cover art">
+    <h2>Bubbles &amp; Diamonds</h2>
+    <p>Pop the bubbles before they hit the ground and keep the diamonds hidden inside. Every ten bubbles take you to a new level.</p>
+    <a href="bubbles-and-diamonds.html">Play</a>
+  </section>
+</main>
+
+<!-- Ad banner placeholder — replace this strip with the ad network code when ads are set up. -->
+<div class="ad-strip">Advertisement</div>
+
+<footer>
+  <div>Made with ❤️ by Ljiljana — enjoy the games!</div>
+  <!-- Visit counter placeholder — connect a counter service here when the site goes live. -->
+  <span class="counter">👀 Visits: <span id="visit-counter">—</span></span>
+</footer>
+
+</body>
+</html>
