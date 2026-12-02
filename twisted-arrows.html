@@ -15,4 +15,62 @@ function update(){document.getElementById('level').textContent=T('level')+' '+le
 function draw(){svg.replaceChildren();arrows=[];locked=false;const n=Math.min(18,9+level*2);for(let i=0;i<n;i++){let p=pts(i,n),s=samples(p),d=path(p),g=E('g',{'data-arrow':i}),color=colors[(i+level)%colors.length];E('path',{d,class:'line',stroke:'#fff','stroke-width':13},g);E('path',{d,class:'line',stroke:color},g);let end=p.at(-1),prev=p.at(-2),angle=Math.atan2(end[1]-prev[1],end[0]-prev[0]),L=15;let a=[end[0]-L*Math.cos(angle-.6),end[1]-L*Math.sin(angle-.6)],b=[end[0]-L*Math.cos(angle+.6),end[1]-L*Math.sin(angle+.6)];E('path',{d:`M${a[0]} ${a[1]} L${end[0]} ${end[1]} L${b[0]} ${b[1]}`,class:'arrowhead',stroke:color},g);E('path',{d,class:'hit'},g);E('circle',{cx:end[0],cy:end[1],r:19,class:'tip','aria-label':'Odaberi strelicu'},g);g.addEventListener('click',()=>pick(i));arrows.push({g,s,done:false})}update();document.getElementById('msg').textContent=T('starttip')}
 function pick(i){if(locked||arrows[i].done)return;const a=arrows[i];const above=arrows.some((b,j)=>j>i&&!b.done&&near(a.s,b.s));if(above){a.g.classList.remove('blocked');void a.g.getBoundingClientRect();a.g.classList.add('blocked');document.getElementById('msg').textContent=T('blocked');return}a.done=true;a.g.classList.add('gone');score+=10*level;best=Math.max(best,score);try{localStorage.setItem('zavijutci_best',best)}catch(e){}update();if(arrows.every(x=>x.done)){locked=true;score+=100*level;best=Math.max(best,score);try{localStorage.setItem('zavijutci_best',best)}catch(e){}update();document.getElementById('msg').innerHTML='<span id="win">'+T('win')+' 🎉</span>';setTimeout(()=>{level++;draw()},1300)}else document.getElementById('msg').textContent=T('good')+' ✨'}
 function translate(){document.querySelector('h1').textContent='➰ '+T('arrowsTitle');document.querySelector('main>p').textContent=T('arrowIntro');document.getElementById('reset').textContent=T('reset')+' ↻';update();if(!locked)document.getElementById('msg').textContent=T('starttip')}document.addEventListener('gamelanguagechange',translate);document.getElementById('reset').addEventListener('click',()=>{level=1;score=0;draw()});draw();
-</script></body></html>
+</script>
+<script>
+/* Lilly Games platform: player registration, play counter, ad slot */
+(function(){
+  var DB='https://lilly-games-1332b-default-rtdb.firebaseio.com', GAME='arrows', HAS_PANEL=false;
+  function inc(path){
+    fetch(DB+path+'.json').then(function(r){return r.json()}).then(function(v){
+      var n=(typeof v==='number'?v:0)+1;
+      fetch(DB+path+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(n)}).catch(function(){});
+    }).catch(function(){});
+  }
+  inc('/counters/plays_'+GAME);
+  var style=document.createElement('style');
+  style.textContent='#lilly-ad{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;width:min(728px,94vw);min-height:50px;display:none;align-items:center;justify-content:center;border:2px dashed #b6c3dd;border-radius:12px;background:#ffffffd9;color:#8a97b5;font:600 13px system-ui;letter-spacing:.08em;text-transform:uppercase;z-index:9000}'
+  +'#lilly-reg{position:fixed;inset:0;background:#0b0e24d9;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px}'
+  +'#lilly-reg .lg-box{background:#151b43;border:2px solid #ffda79;border-radius:24px;padding:26px 22px;text-align:center;width:min(92vw,400px);color:#fff;font-family:system-ui,Arial;box-shadow:0 20px 70px #000a}'
+  +'#lilly-reg h2{margin:0 0 10px;color:#ffdc72;font-size:26px}'
+  +'#lilly-reg p{line-height:1.5;margin:8px 0;font-size:15px}'
+  +'#lilly-reg input{display:block;width:100%;box-sizing:border-box;margin:10px 0;padding:13px 14px;border-radius:12px;border:1px solid #445;font-size:16px}'
+  +'#lilly-reg button{border:0;border-radius:30px;padding:14px 30px;background:linear-gradient(135deg,#ffdb63,#ff8b5b);font-weight:900;font-size:17px;color:#262044;cursor:pointer;margin-top:6px}'
+  +'#lilly-reg .lg-small{font-size:12.5px;opacity:.8}'
+  +'#lilly-reg #lg-err{color:#ff9d9d;font-size:14px;min-height:18px;margin-top:6px}';
+  document.head.appendChild(style);
+  var ad=document.createElement('div'); ad.id='lilly-ad'; ad.textContent='Advertisement'; document.body.appendChild(ad);
+  function syncAd(){
+    var show;
+    if(HAS_PANEL){ var p=document.getElementById('panel'); show=!p||!p.classList.contains('hidden'); }
+    else { show=!!document.getElementById('lilly-reg'); }
+    ad.style.display=show?'flex':'none';
+  }
+  setInterval(syncAd,500);
+  var player=null; try{player=JSON.parse(localStorage.getItem('lilly_player')||'null')}catch(e){}
+  if(player){ syncAd(); return; }
+  var ov=document.createElement('div'); ov.id='lilly-reg';
+  ov.innerHTML='<div class="lg-box"><h2>\uD83C\uDFAE Lilly Games</h2>'
+    +'<p>Register once to play for prizes.<br>Prizes are paid <b>only</b> to the PayPal email you enter here.</p>'
+    +'<input id="lg-name" type="text" placeholder="Your name" autocomplete="name">'
+    +'<input id="lg-paypal" type="email" placeholder="PayPal email" autocomplete="email">'
+    +'<button id="lg-go" type="button">Register &amp; Play</button>'
+    +'<p class="lg-small">Free \u2014 no card, no password. We only need your name and PayPal email, so a prize always reaches the right person.</p>'
+    +'<div id="lg-err"></div></div>';
+  document.body.appendChild(ov); syncAd();
+  document.getElementById('lg-go').addEventListener('click',function(){
+    var name=document.getElementById('lg-name').value.trim();
+    var pp=document.getElementById('lg-paypal').value.trim();
+    var err=document.getElementById('lg-err');
+    if(name.length<2){ err.textContent='Please enter your name.'; return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pp)){ err.textContent='Please enter a valid PayPal email.'; return; }
+    var rec={name:name,paypal:pp,ts:Date.now(),game:GAME};
+    fetch(DB+'/registrations.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)})
+      .then(function(r){ if(!r.ok) throw new Error('bad');
+        try{localStorage.setItem('lilly_player',JSON.stringify({name:name,paypal:pp}))}catch(e){}
+        ov.remove(); syncAd();
+      })
+      .catch(function(){ err.textContent='Connection problem \u2014 please try again.'; });
+  });
+})();
+</script>
+</body></html>

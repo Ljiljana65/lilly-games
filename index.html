@@ -118,5 +118,21 @@
   <span class="counter">👀 Visits: <span id="visit-counter">—</span></span>
 </footer>
 
+<script>
+/* Lilly Games counters (Firebase) */
+(function(){
+  var DB='https://lilly-games-1332b-default-rtdb.firebaseio.com';
+  function get(p){return fetch(DB+p+'.json').then(function(r){return r.json()}).catch(function(){return null})}
+  function put(p,v){fetch(DB+p+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)}).catch(function(){})}
+  get('/counters/visits').then(function(v){
+    var visits=(typeof v==='number'?v:0)+1; put('/counters/visits',visits);
+    Promise.all([get('/counters/plays_treasure'),get('/counters/plays_bubbles'),get('/counters/plays_arrows')]).then(function(a){
+      var plays=(a[0]||0)+(a[1]||0)+(a[2]||0);
+      var el=document.getElementById('visit-counter');
+      if(el) el.textContent=visits+' visits • '+plays+' games played';
+    });
+  });
+})();
+</script>
 </body>
 </html>
