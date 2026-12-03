@@ -67,6 +67,12 @@
     text-transform: uppercase;
     background: #ffffff80;
   }
+  .ad-strip .ad-narrow { display: none; }
+  .ad-strip iframe { display: block; margin: 0 auto; max-width: 100%; border: 0; }
+  @media (max-width: 760px) {
+    .ad-strip .ad-wide { display: none; }
+    .ad-strip .ad-narrow { display: block; }
+  }
   footer { padding: 20px; text-align: center; color: #5b6b8c; font-size: 15px; }
   footer .counter {
     display: inline-block;
@@ -136,8 +142,34 @@
   </section>
 </main>
 
-<!-- Ad banner placeholder — replace this strip with the ad network code when ads are set up. -->
-<div class="ad-strip"><span data-i18n="ad_strip">Advertisement — your ad could be here.</span> <a href="#advertise" style="color:#7c2d52;font-weight:700;" data-i18n="ad_link">Advertise with us</a></div>
+<!-- Adsterra banner strip (wired 2026-12-03): 728x90 on wide screens, 320x50 on narrow screens. -->
+<div class="ad-strip">
+  <div class="ad-wide">
+<script>
+  atOptions = {
+    'key' : 'f311af6ce025ea673fba4726d2dfb829',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/f311af6ce025ea673fba4726d2dfb829"></script>
+  </div>
+  <div class="ad-narrow">
+<script>
+  atOptions = {
+    'key' : 'c2f069b913be8e793a2ba9af265e7925',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/c2f069b913be8e793a2ba9af265e7925"></script>
+  </div>
+  <div style="margin-top:10px;"><a href="#advertise" style="color:#7c2d52;font-weight:700;" data-i18n="ad_link">Advertise with us</a></div>
+</div>
 
 <section id="advertise" style="width:min(1020px, calc(100% - 36px)); margin:22px 18px 0; background:#ffffffd9; border:2px solid #f3c6d8; border-radius:22px; padding:26px 22px; box-shadow:0 8px 26px #7c2d5222;">
   <h2 style="margin:0 0 8px; color:#26324d; font-size:23px; text-align:center;" data-i18n="adv_heading">📢 Advertise with us</h2>

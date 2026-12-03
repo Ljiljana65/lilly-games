@@ -13,7 +13,7 @@
   }
   inc('/counters/plays_'+GAME);
   var style=document.createElement('style');
-  style.textContent='#lilly-ad{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;width:min(728px,94vw);min-height:50px;display:none;align-items:center;justify-content:center;border:2px dashed #b6c3dd;border-radius:12px;background:#ffffffd9;color:#8a97b5;font:600 13px system-ui;letter-spacing:.08em;text-transform:uppercase;z-index:9000}'
+  style.textContent='#lilly-ad{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;width:min(728px,94vw);min-height:50px;display:none;align-items:center;justify-content:center;border:2px dashed #b6c3dd;border-radius:12px;background:#ffffffd9;color:#8a97b5;font:600 13px system-ui;letter-spacing:.08em;text-transform:uppercase;z-index:9000}#container-006acacb0b50b94ec0c2e7d123475d99{width:100%;max-height:100%;overflow:hidden}'
   +'#lilly-reg{position:fixed;inset:0;background:#0b0e24d9;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px}'
   +'#lilly-reg .lg-box{background:#151b43;border:2px solid #ffda79;border-radius:24px;padding:26px 22px;text-align:center;width:min(92vw,400px);color:#fff;font-family:system-ui,Arial;box-shadow:0 20px 70px #000a}'
   +'#lilly-reg h2{margin:0 0 10px;color:#ffdc72;font-size:26px}'
@@ -23,11 +23,20 @@
   +'#lilly-reg .lg-small{font-size:12.5px;opacity:.8}'
   +'#lilly-reg #lg-err{color:#ff9d9d;font-size:14px;min-height:18px;margin-top:6px}';
   document.head.appendChild(style);
-  var ad=document.createElement('div'); ad.id='lilly-ad'; ad.textContent='Advertisement'; document.body.appendChild(ad);
+  var ad=document.createElement('div'); ad.id='lilly-ad'; document.body.appendChild(ad);
+  /* Adsterra Native Banner (wired 2026-12-03): the network unit lives inside
+     this shared slot, which is shown only on the start / game-over screens —
+     never during play. The "Advertisement" label stays as the no-fill
+     fallback and hides itself once the network delivers an ad. The native
+     script is loaded exactly once on this page. */
+  var adLab=document.createElement('span'); adLab.textContent='Advertisement'; ad.appendChild(adLab);
+  var nat=document.createElement('div'); nat.id='container-006acacb0b50b94ec0c2e7d123475d99'; ad.appendChild(nat);
+  var ns=document.createElement('script'); ns.async=true; ns.setAttribute('fetchpriority','high'); ns.setAttribute('data-cfasync','false'); ns.src='https://bauval.org/21/006acacb0b50b94ec0c2e7d123475d99'; document.body.appendChild(ns);
   function syncAd(){
     var show;
     if(HAS_PANEL){ var p=document.getElementById('panel'); show=!p||!p.classList.contains('hidden'); }
     else { show=!!document.getElementById('lilly-reg'); }
+    if(adLab) adLab.style.display=nat.hasChildNodes()?'none':'';
     ad.style.display=show?'flex':'none';
   }
   setInterval(syncAd,500);
