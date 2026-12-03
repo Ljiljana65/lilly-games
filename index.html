@@ -110,7 +110,19 @@
 </main>
 
 <!-- Ad banner placeholder — replace this strip with the ad network code when ads are set up. -->
-<div class="ad-strip">Advertisement</div>
+<div class="ad-strip">Advertisement — your ad could be here. <a href="#advertise" style="color:#7c2d52;font-weight:700;">Advertise with us</a></div>
+
+<section id="advertise" style="width:min(1020px, calc(100% - 36px)); margin:22px 18px 0; background:#ffffffd9; border:2px solid #f3c6d8; border-radius:22px; padding:26px 22px; box-shadow:0 8px 26px #7c2d5222;">
+  <h2 style="margin:0 0 8px; color:#26324d; font-size:23px; text-align:center;">📢 Advertise with us — Reklamirajte se kod nas</h2>
+  <p style="margin:0 auto 16px; max-width:640px; text-align:center; line-height:1.55; color:#5b6b8c;">Ad space is available on this homepage and inside the games, on the start and game-over screens — never during play. Tell us about your product or service and we will reply with placement options and prices.<br>Prostor za reklame dostupan je na ovoj stranici i u igricama, na početnim i završnim ekranima — nikad tijekom igre. Javite nam se i odgovaramo s mogućnostima i cijenama.</p>
+  <form id="adv-form" style="display:grid; gap:10px; max-width:520px; margin:0 auto;">
+    <input id="adv-name" type="text" placeholder="Your name / business — Vaše ime / tvrtka" required style="padding:12px 14px; border:1px solid #b6c3dd; border-radius:12px; font-size:16px;">
+    <input id="adv-contact" type="email" placeholder="Your email — Vaš email" required style="padding:12px 14px; border:1px solid #b6c3dd; border-radius:12px; font-size:16px;">
+    <textarea id="adv-msg" rows="3" placeholder="What would you like to advertise? — Što želite reklamirati?" required style="padding:12px 14px; border:1px solid #b6c3dd; border-radius:12px; font-size:16px;"></textarea>
+    <button type="submit" style="padding:13px; border:none; border-radius:30px; background:linear-gradient(90deg,#ffb347,#ff7eb6); color:#26324d; font-weight:800; font-size:17px; cursor:pointer;">Send — Pošalji</button>
+    <div id="adv-done" style="display:none; text-align:center; color:#2e7d32; font-weight:700;">Thank you! Your inquiry has been received — Hvala! Vaš upit je zaprimljen.</div>
+  </form>
+</section>
 
 <footer>
   <div>Made with ❤️ by Ljiljana — enjoy the games!</div>
@@ -131,6 +143,27 @@
       var el=document.getElementById('visit-counter');
       if(el) el.textContent=visits+' visits • '+plays+' games played';
     });
+  });
+})();
+</script>
+
+<script>
+/* Advertiser inquiries -> stored with registrations (kind: advertiser) */
+(function(){
+  var DB='https://lilly-games-1332b-default-rtdb.firebaseio.com';
+  var form=document.getElementById('adv-form');
+  if(!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var rec={kind:'advertiser',
+      name:document.getElementById('adv-name').value.trim(),
+      contact:document.getElementById('adv-contact').value.trim(),
+      message:document.getElementById('adv-msg').value.trim(),
+      ts:Date.now()};
+    if(!rec.name||!rec.contact||!rec.message) return;
+    fetch(DB+'/registrations.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)})
+      .then(function(){ document.getElementById('adv-done').style.display='block'; form.reset(); })
+      .catch(function(){});
   });
 })();
 </script>
