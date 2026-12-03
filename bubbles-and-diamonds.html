@@ -39,6 +39,7 @@
     +'<input id="lg-name" type="text" placeholder="Your name" autocomplete="name">'
     +'<input id="lg-paypal" type="email" placeholder="PayPal email" autocomplete="email">'
     +'<button id="lg-go" type="button">Register &amp; Play</button>'
+    +'<p class="lg-small"><a href="#" id="lg-skip" style="color:#ffdc72;text-decoration:underline;">Just play without prizes \u2192</a></p>'
     +'<p class="lg-small">Free \u2014 no card, no password. We only need your name and PayPal email, so a prize always reaches the right person.</p>'
     +'<div id="lg-err"></div></div>';
   document.body.appendChild(ov); syncAd();
@@ -56,6 +57,7 @@
       })
       .catch(function(){ err.textContent='Connection problem \u2014 please try again.'; });
   });
+  document.getElementById('lg-skip').addEventListener('click',function(e){ e.preventDefault(); ov.remove(); syncAd(); });
 })();
 </script>
 </body></html>
