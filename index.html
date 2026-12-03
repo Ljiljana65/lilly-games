@@ -77,58 +77,136 @@
     background: #ffffffb3;
     font-size: 14px;
   }
+  .lang-bar { margin-top: 16px; }
+  .lang-select {
+    padding: 9px 14px;
+    border: 2px solid #f3c6d8;
+    border-radius: 20px;
+    background: #ffffffd9;
+    color: #26324d;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body>
 
 <header>
   <h1>🎮 Lilly Games</h1>
-  <p class="subtitle">Igrice za opuštanje i dobru zabavu — small games to relax and enjoy.</p>
+  <p class="subtitle" data-i18n="subtitle">Small games to relax and enjoy.</p>
+  <div class="lang-bar">
+    <select id="lang-select" class="lang-select" aria-label="Language">
+      <option value="en">English</option>
+      <option value="hr">Hrvatski</option>
+      <option value="de">Deutsch</option>
+      <option value="es">Español</option>
+      <option value="fr">Français</option>
+      <option value="it">Italiano</option>
+      <option value="pt">Português</option>
+      <option value="ru">Русский</option>
+      <option value="ar">العربية</option>
+      <option value="zh">中文</option>
+      <option value="ja">日本語</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+  </div>
 </header>
 
 <main>
   <section class="card">
     <img class="cover" src="treasure-cover.png" alt="Catch the Treasure — pirate treasure cover art">
     <h2>Catch the Treasure</h2>
-    <p>Slide your basket left and right and catch the falling treasure — coins, gems and surprises. Just watch out for the bombs!</p>
-    <a href="catch-the-treasure.html">Play</a>
+    <p data-i18n="desc_treasure">Slide your basket left and right and catch the falling treasure — coins, gems and surprises. Just watch out for the bombs!</p>
+    <a href="catch-the-treasure.html" data-i18n="play">Play</a>
   </section>
 
   <section class="card">
     <img class="cover" src="arrows-cover.png" alt="Twisted Arrows — archer cover art">
     <h2>Twisted Arrows</h2>
-    <p>A tangle of arrows, one on top of another. Tap the tips and remove them in the right order to free them all and clear the level.</p>
-    <a href="twisted-arrows.html">Play</a>
+    <p data-i18n="desc_arrows">A tangle of arrows, one on top of another. Tap the tips and remove them in the right order to free them all and clear the level.</p>
+    <a href="twisted-arrows.html" data-i18n="play">Play</a>
   </section>
 
   <section class="card">
     <img class="cover" src="bubbles-cover.png" alt="Bubbles &amp; Diamonds — winter cover art">
     <h2>Bubbles &amp; Diamonds</h2>
-    <p>Pop the bubbles before they hit the ground and keep the diamonds hidden inside. Every ten bubbles take you to a new level.</p>
-    <a href="bubbles-and-diamonds.html">Play</a>
+    <p data-i18n="desc_bubbles">Pop the bubbles before they hit the ground and keep the diamonds hidden inside. Every ten bubbles take you to a new level.</p>
+    <a href="bubbles-and-diamonds.html" data-i18n="play">Play</a>
   </section>
 </main>
 
 <!-- Ad banner placeholder — replace this strip with the ad network code when ads are set up. -->
-<div class="ad-strip">Advertisement — your ad could be here. <a href="#advertise" style="color:#7c2d52;font-weight:700;">Advertise with us</a></div>
+<div class="ad-strip"><span data-i18n="ad_strip">Advertisement — your ad could be here.</span> <a href="#advertise" style="color:#7c2d52;font-weight:700;" data-i18n="ad_link">Advertise with us</a></div>
 
 <section id="advertise" style="width:min(1020px, calc(100% - 36px)); margin:22px 18px 0; background:#ffffffd9; border:2px solid #f3c6d8; border-radius:22px; padding:26px 22px; box-shadow:0 8px 26px #7c2d5222;">
-  <h2 style="margin:0 0 8px; color:#26324d; font-size:23px; text-align:center;">📢 Advertise with us — Reklamirajte se kod nas</h2>
-  <p style="margin:0 auto 16px; max-width:640px; text-align:center; line-height:1.55; color:#5b6b8c;">Ad space is available on this homepage and inside the games, on the start and game-over screens — never during play. Tell us about your product or service and we will reply with placement options and prices.<br>Prostor za reklame dostupan je na ovoj stranici i u igricama, na početnim i završnim ekranima — nikad tijekom igre. Javite nam se i odgovaramo s mogućnostima i cijenama.</p>
+  <h2 style="margin:0 0 8px; color:#26324d; font-size:23px; text-align:center;" data-i18n="adv_heading">📢 Advertise with us</h2>
+  <p style="margin:0 auto 16px; max-width:640px; text-align:center; line-height:1.55; color:#5b6b8c;" data-i18n="adv_para">Ad space is available on this homepage and inside the games, on the start and game-over screens — never during play. Tell us about your product or service and we will reply with placement options and prices.</p>
   <form id="adv-form" style="display:grid; gap:10px; max-width:520px; margin:0 auto;">
-    <input id="adv-name" type="text" placeholder="Your name / business — Vaše ime / tvrtka" required style="padding:12px 14px; border:1px solid #b6c3dd; border-radius:12px; font-size:16px;">
-    <input id="adv-contact" type="email" placeholder="Your email — Vaš email" required style="padding:12px 14px; border:1px solid #b6c3dd; border-radius:12px; font-size:16px;">
-    <textarea id="adv-msg" rows="3" placeholder="What would you like to advertise? — Što želite reklamirati?" required style="padding:12px 14px; border:1px solid #b6c3dd; border-radius:12px; font-size:16px;"></textarea>
-    <button type="submit" style="padding:13px; border:none; border-radius:30px; background:linear-gradient(90deg,#ffb347,#ff7eb6); color:#26324d; font-weight:800; font-size:17px; cursor:pointer;">Send — Pošalji</button>
-    <div id="adv-done" style="display:none; text-align:center; color:#2e7d32; font-weight:700;">Thank you! Your inquiry has been received — Hvala! Vaš upit je zaprimljen.</div>
+    <input id="adv-name" type="text" placeholder="Your name / business" data-i18n-ph="ph_name" required style="padding:12px 14px; border:1px solid #b6c3dd; border-radius:12px; font-size:16px;">
+    <input id="adv-contact" type="email" placeholder="Your email" data-i18n-ph="ph_contact" required style="padding:12px 14px; border:1px solid #b6c3dd; border-radius:12px; font-size:16px;">
+    <textarea id="adv-msg" rows="3" placeholder="What would you like to advertise?" data-i18n-ph="ph_msg" required style="padding:12px 14px; border:1px solid #b6c3dd; border-radius:12px; font-size:16px;"></textarea>
+    <button type="submit" style="padding:13px; border:none; border-radius:30px; background:linear-gradient(90deg,#ffb347,#ff7eb6); color:#26324d; font-weight:800; font-size:17px; cursor:pointer;" data-i18n="send">Send</button>
+    <div id="adv-done" style="display:none; text-align:center; color:#2e7d32; font-weight:700;" data-i18n="adv_done">Thank you! Your inquiry has been received.</div>
   </form>
 </section>
 
 <footer>
-  <div>Made with ❤️ by Ljiljana — enjoy the games!</div>
+  <div data-i18n="footer">Made with ❤️ by Ljiljana — enjoy the games!</div>
   <!-- Visit counter placeholder — connect a counter service here when the site goes live. -->
-  <span class="counter">👀 Visits: <span id="visit-counter">—</span></span>
+  <span class="counter">👀 <span data-i18n="visits_label">Visits:</span> <span id="visit-counter">—</span></span>
 </footer>
+
+<script>
+/* Lilly Games homepage i18n — 12 languages, same set as the games */
+(function(){
+  var I18N={
+  en:{subtitle:"Small games to relax and enjoy.",desc_treasure:"Slide your basket left and right and catch the falling treasure — coins, gems and surprises. Just watch out for the bombs!",desc_arrows:"A tangle of arrows, one on top of another. Tap the tips and remove them in the right order to free them all and clear the level.",desc_bubbles:"Pop the bubbles before they hit the ground and keep the diamonds hidden inside. Every ten bubbles take you to a new level.",play:"Play",ad_strip:"Advertisement — your ad could be here.",ad_link:"Advertise with us",adv_heading:"📢 Advertise with us",adv_para:"Ad space is available on this homepage and inside the games, on the start and game-over screens — never during play. Tell us about your product or service and we will reply with placement options and prices.",ph_name:"Your name / business",ph_contact:"Your email",ph_msg:"What would you like to advertise?",send:"Send",adv_done:"Thank you! Your inquiry has been received.",footer:"Made with ❤️ by Ljiljana — enjoy the games!",visits_label:"Visits:",visits:"visits",games_played:"games played"},
+  hr:{subtitle:"Igrice za opuštanje i dobru zabavu.",desc_treasure:"Pomičite košaru lijevo-desno i hvatate blago koje pada — novčiće, dragulje i iznenađenja. Samo pazite na bombe!",desc_arrows:"Splet strijela, jedna preko druge. Dodirujte vrhove i uklanjajte ih pravim redoslijedom kako biste ih sve oslobodili i prošli razinu.",desc_bubbles:"Pucajte mjehuriće prije nego padnu na tlo i sačuvajte dijamante skrivene u njima. Svakih deset mjehurića vodi vas na novu razinu.",play:"Igraj",ad_strip:"Reklama — vaša reklama može biti ovdje.",ad_link:"Reklamirajte se kod nas",adv_heading:"📢 Reklamirajte se kod nas",adv_para:"Prostor za reklame dostupan je na ovoj stranici i u igricama, na početnim i završnim ekranima — nikad tijekom igre. Javite nam se i odgovaramo s mogućnostima i cijenama.",ph_name:"Vaše ime / tvrtka",ph_contact:"Vaš email",ph_msg:"Što želite reklamirati?",send:"Pošalji",adv_done:"Hvala! Vaš upit je zaprimljen.",footer:"S ❤️ izradila Ljiljana — uživajte u igricama!",visits_label:"Posjete:",visits:"posjeta",games_played:"odigranih igara"},
+  de:{subtitle:"Kleine Spiele zum Entspannen und Genießen.",desc_treasure:"Bewege deinen Korb nach links und rechts und fange den fallenden Schatz — Münzen, Edelsteine und Überraschungen. Aber Vorsicht vor den Bomben!",desc_arrows:"Ein Gewirr aus Pfeilen, einer über dem anderen. Tippe auf die Spitzen und entferne sie in der richtigen Reihenfolge, um alle zu befreien und das Level zu schaffen.",desc_bubbles:"Lass die Blasen platzen, bevor sie den Boden berühren, und bewahre die darin versteckten Diamanten. Alle zehn Blasen bringen dich ins nächste Level.",play:"Spielen",ad_strip:"Werbung — Ihre Anzeige könnte hier stehen.",ad_link:"Bei uns werben",adv_heading:"📢 Bei uns werben",adv_para:"Werbeflächen gibt es auf dieser Startseite und in den Spielen, auf den Start- und Endbildschirmen — niemals während des Spiels. Erzählen Sie uns von Ihrem Produkt oder Ihrer Dienstleistung, und wir antworten mit Platzierungsoptionen und Preisen.",ph_name:"Ihr Name / Unternehmen",ph_contact:"Ihre E-Mail",ph_msg:"Was möchten Sie bewerben?",send:"Senden",adv_done:"Vielen Dank! Ihre Anfrage ist eingegangen.",footer:"Mit ❤️ gemacht von Ljiljana — viel Spaß beim Spielen!",visits_label:"Besuche:",visits:"Besuche",games_played:"gespielte Spiele"},
+  es:{subtitle:"Juegos pequeños para relajarse y disfrutar.",desc_treasure:"Mueve tu cesta a izquierda y derecha y atrapa el tesoro que cae: monedas, gemas y sorpresas. ¡Cuidado con las bombas!",desc_arrows:"Un enredo de flechas, una sobre otra. Toca las puntas y retíralas en el orden correcto para liberarlas todas y superar el nivel.",desc_bubbles:"Revienta las burbujas antes de que toquen el suelo y guarda los diamantes escondidos dentro. Cada diez burbujas pasas a un nuevo nivel.",play:"Jugar",ad_strip:"Publicidad — tu anuncio podría estar aquí.",ad_link:"Anúnciate con nosotros",adv_heading:"📢 Anúnciate con nosotros",adv_para:"Hay espacio publicitario en esta página y dentro de los juegos, en las pantallas de inicio y de fin de partida, nunca durante el juego. Cuéntanos sobre tu producto o servicio y te responderemos con opciones de ubicación y precios.",ph_name:"Tu nombre / empresa",ph_contact:"Tu correo electrónico",ph_msg:"¿Qué te gustaría anunciar?",send:"Enviar",adv_done:"¡Gracias! Hemos recibido tu consulta.",footer:"Hecho con ❤️ por Ljiljana — ¡disfruta de los juegos!",visits_label:"Visitas:",visits:"visitas",games_played:"partidas jugadas"},
+  fr:{subtitle:"De petits jeux pour se détendre et s'amuser.",desc_treasure:"Déplacez votre panier à gauche et à droite et attrapez le trésor qui tombe — pièces, gemmes et surprises. Attention aux bombes !",desc_arrows:"Un enchevêtrement de flèches, les unes sur les autres. Touchez les pointes et retirez-les dans le bon ordre pour toutes les libérer et terminer le niveau.",desc_bubbles:"Éclatez les bulles avant qu'elles ne touchent le sol et gardez les diamants cachés à l'intérieur. Toutes les dix bulles, vous passez au niveau suivant.",play:"Jouer",ad_strip:"Publicité — votre annonce pourrait être ici.",ad_link:"Faites votre publicité chez nous",adv_heading:"📢 Faites votre publicité chez nous",adv_para:"Des espaces publicitaires sont disponibles sur cette page d'accueil et dans les jeux, sur les écrans de début et de fin de partie — jamais pendant le jeu. Parlez-nous de votre produit ou service et nous vous répondrons avec les options d'emplacement et les prix.",ph_name:"Votre nom / entreprise",ph_contact:"Votre e-mail",ph_msg:"Que souhaitez-vous promouvoir ?",send:"Envoyer",adv_done:"Merci ! Votre demande a bien été reçue.",footer:"Fait avec ❤️ par Ljiljana — amusez-vous bien !",visits_label:"Visites :",visits:"visites",games_played:"parties jouées"},
+  it:{subtitle:"Piccoli giochi per rilassarsi e divertirsi.",desc_treasure:"Muovi il cestino a destra e a sinistra e cattura il tesoro che cade — monete, gemme e sorprese. Attenzione alle bombe!",desc_arrows:"Un groviglio di frecce, una sopra l'altra. Tocca le punte e rimuovile nell'ordine giusto per liberarle tutte e completare il livello.",desc_bubbles:"Fai scoppiare le bolle prima che tocchino terra e conserva i diamanti nascosti dentro. Ogni dieci bolle passi a un nuovo livello.",play:"Gioca",ad_strip:"Pubblicità — il tuo annuncio potrebbe essere qui.",ad_link:"Pubblicizza con noi",adv_heading:"📢 Pubblicizza con noi",adv_para:"Spazi pubblicitari sono disponibili su questa pagina e all'interno dei giochi, nelle schermate iniziali e di fine partita — mai durante il gioco. Raccontaci il tuo prodotto o servizio e ti risponderemo con opzioni di posizionamento e prezzi.",ph_name:"Il tuo nome / azienda",ph_contact:"La tua email",ph_msg:"Cosa vorresti pubblicizzare?",send:"Invia",adv_done:"Grazie! La tua richiesta è stata ricevuta.",footer:"Realizzato con ❤️ da Ljiljana — buon divertimento!",visits_label:"Visite:",visits:"visite",games_played:"partite giocate"},
+  pt:{subtitle:"Jogos pequenos para relaxar e se divertir.",desc_treasure:"Mova a cesta para a esquerda e para a direita e apanhe o tesouro que cai — moedas, gemas e surpresas. Cuidado com as bombas!",desc_arrows:"Um emaranhado de setas, umas sobre as outras. Toque nas pontas e remova-as na ordem certa para libertar todas e concluir o nível.",desc_bubbles:"Estoure as bolhas antes que toquem no chão e guarde os diamantes escondidos lá dentro. A cada dez bolhas, você avança para um novo nível.",play:"Jogar",ad_strip:"Publicidade — o seu anúncio pode estar aqui.",ad_link:"Anuncie conosco",adv_heading:"📢 Anuncie conosco",adv_para:"Há espaço publicitário nesta página inicial e dentro dos jogos, nas telas de início e de fim de partida — nunca durante o jogo. Conte-nos sobre o seu produto ou serviço e responderemos com opções de posicionamento e preços.",ph_name:"Seu nome / empresa",ph_contact:"Seu e-mail",ph_msg:"O que você gostaria de anunciar?",send:"Enviar",adv_done:"Obrigado! Sua mensagem foi recebida.",footer:"Feito com ❤️ por Ljiljana — divirta-se!",visits_label:"Visitas:",visits:"visitas",games_played:"jogos jogados"},
+  ru:{subtitle:"Маленькие игры, чтобы расслабиться и получить удовольствие.",desc_treasure:"Двигайте корзину влево и вправо и ловите падающие сокровища — монеты, самоцветы и сюрпризы. Только берегитесь бомб!",desc_arrows:"Запутанный клубок стрел, одна поверх другой. Нажимайте на наконечники и убирайте стрелы в правильном порядке, чтобы освободить все и пройти уровень.",desc_bubbles:"Лопайте пузыри, прежде чем они коснутся земли, и сохраняйте спрятанные внутри алмазы. Каждые десять пузырей переводят вас на новый уровень.",play:"Играть",ad_strip:"Реклама — здесь могла бы быть ваша реклама.",ad_link:"Разместить рекламу",adv_heading:"📢 Разместить рекламу у нас",adv_para:"Рекламные места доступны на этой главной странице и внутри игр — на начальных и финальных экранах, но никогда во время игры. Расскажите нам о вашем продукте или услуге, и мы ответим с вариантами размещения и ценами.",ph_name:"Ваше имя / компания",ph_contact:"Ваш email",ph_msg:"Что вы хотите рекламировать?",send:"Отправить",adv_done:"Спасибо! Ваш запрос получен.",footer:"Сделано с ❤️ — Лиляна. Приятной игры!",visits_label:"Посещения:",visits:"посещений",games_played:"сыграно игр"},
+  ar:{subtitle:"ألعاب صغيرة للاسترخاء والاستمتاع.",desc_treasure:"حرّك السلة يمينًا ويسارًا والتقط الكنز المتساقط — عملات وجواهر ومفاجآت. واحذر القنابل!",desc_arrows:"تشابك من الأسهم، واحد فوق الآخر. المس الأطراف وأزلها بالترتيب الصحيح لتحريرها كلها وإنهاء المستوى.",desc_bubbles:"افقع الفقاعات قبل أن تلمس الأرض واحتفظ بالألماس المخفي بداخلها. كل عشر فقاعات تنقلك إلى مستوى جديد.",play:"العب",ad_strip:"إعلان — يمكن أن يكون إعلانك هنا.",ad_link:"أعلن معنا",adv_heading:"📢 أعلن معنا",adv_para:"تتوفر مساحات إعلانية في هذه الصفحة الرئيسية وداخل الألعاب، على شاشات البداية ونهاية اللعبة — وليس أثناء اللعب أبدًا. أخبرنا عن منتجك أو خدمتك وسنرد عليك بخيارات المواضع والأسعار.",ph_name:"اسمك / شركتك",ph_contact:"بريدك الإلكتروني",ph_msg:"ما الذي تريد الإعلان عنه؟",send:"إرسال",adv_done:"شكرًا لك! تم استلام طلبك.",footer:"صُنع بـ ❤️ بواسطة ليليانا — استمتع بالألعاب!",visits_label:"الزيارات:",visits:"زيارة",games_played:"لعبة تم لعبها"},
+  zh:{subtitle:"轻松有趣的小游戏，让你放松身心。",desc_treasure:"左右移动篮子，接住掉落的宝藏——金币、宝石和惊喜。小心炸弹！",desc_arrows:"一团交缠的箭，层层叠叠。按正确顺序点击箭头并将其移除，解开所有箭并完成关卡。",desc_bubbles:"在泡泡落地之前把它们戳破，并保留藏在里面的钻石。每戳破十个泡泡就进入下一关。",play:"开始游戏",ad_strip:"广告——您的广告可以出现在这里。",ad_link:"与我们合作投放广告",adv_heading:"📢 与我们合作投放广告",adv_para:"本主页和游戏内均提供广告位，位于开始和结束画面——绝不会在游戏过程中出现。告诉我们您的产品或服务，我们会回复投放选项和价格。",ph_name:"您的姓名 / 公司",ph_contact:"您的电子邮箱",ph_msg:"您想推广什么？",send:"发送",adv_done:"谢谢！我们已收到您的咨询。",footer:"由 Ljiljana 用 ❤️ 制作——祝您玩得开心！",visits_label:"访问量：",visits:"次访问",games_played:"次游戏"},
+  ja:{subtitle:"リラックスして楽しめる小さなゲーム。",desc_treasure:"バスケットを左右に動かして、落ちてくる宝物——コイン、宝石、サプライズ——をキャッチしましょう。爆弾には注意！",desc_arrows:"重なり合った矢のもつれ。正しい順番で先端をタップして取り除き、すべてを解放してレベルをクリアしましょう。",desc_bubbles:"泡が地面に落ちる前に割り、中に隠れたダイヤモンドを守りましょう。泡を10個割るごとに次のレベルへ進みます。",play:"プレイ",ad_strip:"広告——あなたの広告をここに掲載できます。",ad_link:"広告掲載について",adv_heading:"📢 広告掲載について",adv_para:"広告スペースはこのホームページとゲーム内のスタート画面・ゲームオーバー画面にご用意しています。プレイ中に表示されることはありません。商品やサービスについてお知らせいただければ、掲載オプションと料金をご案内します。",ph_name:"お名前 / 会社名",ph_contact:"メールアドレス",ph_msg:"何を宣伝したいですか？",send:"送信",adv_done:"ありがとうございます！お問い合わせを受け付けました。",footer:"Ljiljana が ❤️ を込めて作りました——ゲームをお楽しみください！",visits_label:"訪問数：",visits:"回の訪問",games_played:"回のプレイ"},
+  hi:{subtitle:"आराम करने और मज़े लेने के लिए छोटे खेल।",desc_treasure:"अपनी टोकरी को बाएँ-दाएँ घुमाएँ और गिरता हुआ ख़ज़ाना पकड़ें — सिक्के, रत्न और सरप्राइज़। बस बमों से सावधान रहें!",desc_arrows:"तीरों का उलझा हुआ गुच्छा, एक के ऊपर एक। सभी को मुक्त करने और स्तर पूरा करने के लिए सही क्रम में सिरों को टैप करके हटाएँ।",desc_bubbles:"बुलबुलों को ज़मीन पर गिरने से पहले फोड़ें और अंदर छिपे हीरों को बचाएँ। हर दस बुलबुले आपको नए स्तर पर ले जाते हैं।",play:"खेलें",ad_strip:"विज्ञापन — आपका विज्ञापन यहाँ हो सकता है।",ad_link:"हमारे साथ विज्ञापन दें",adv_heading:"📢 हमारे साथ विज्ञापन दें",adv_para:"इस होमपेज पर और खेलों के अंदर, शुरू और खेल-समाप्ति स्क्रीन पर विज्ञापन स्थान उपलब्ध है — खेल के दौरान कभी नहीं। हमें अपने उत्पाद या सेवा के बारे में बताएँ और हम स्थान विकल्पों और कीमतों के साथ जवाब देंगे।",ph_name:"आपका नाम / व्यवसाय",ph_contact:"आपका ईमेल",ph_msg:"आप क्या विज्ञापित करना चाहेंगे?",send:"भेजें",adv_done:"धन्यवाद! आपकी पूछताछ प्राप्त हो गई है।",footer:"Ljiljana द्वारा ❤️ के साथ बनाया गया — खेलों का आनंद लें!",visits_label:"विज़िट:",visits:"विज़िट",games_played:"खेले गए खेल"}
+  };
+  var current='en';
+  try{ var saved=localStorage.getItem('lilly_lang'); if(saved&&I18N[saved]) current=saved; }catch(e){}
+  window.lillyT=function(k){ var d=I18N[current]||I18N.en; return d[k]||I18N.en[k]||k; };
+  function renderCounter(){
+    var c=window.__lillyCounts; if(!c) return;
+    var el=document.getElementById('visit-counter');
+    if(el) el.textContent=c.visits+' '+window.lillyT('visits')+' • '+c.plays+' '+window.lillyT('games_played');
+  }
+  function apply(lang){
+    if(!I18N[lang]) lang='en';
+    current=lang;
+    document.documentElement.lang=lang;
+    document.dir=(lang==='ar')?'rtl':'ltr';
+    var d=I18N[lang];
+    var nodes=document.querySelectorAll('[data-i18n]');
+    for(var i=0;i<nodes.length;i++){ var k=nodes[i].getAttribute('data-i18n'); if(d[k]) nodes[i].textContent=d[k]; }
+    var phs=document.querySelectorAll('[data-i18n-ph]');
+    for(var j=0;j<phs.length;j++){ var pk=phs[j].getAttribute('data-i18n-ph'); if(d[pk]) phs[j].setAttribute('placeholder',d[pk]); }
+    var sel=document.getElementById('lang-select');
+    if(sel) sel.value=lang;
+    renderCounter();
+  }
+  var sel=document.getElementById('lang-select');
+  if(sel){
+    sel.value=current;
+    sel.addEventListener('change',function(){
+      try{ localStorage.setItem('lilly_lang',sel.value); }catch(e){}
+      apply(sel.value);
+    });
+  }
+  apply(current);
+})();
+</script>
 
 <script>
 /* Lilly Games counters (Firebase) */
@@ -141,7 +219,8 @@
     Promise.all([get('/counters/plays_treasure'),get('/counters/plays_bubbles'),get('/counters/plays_arrows')]).then(function(a){
       var plays=(a[0]||0)+(a[1]||0)+(a[2]||0);
       var el=document.getElementById('visit-counter');
-      if(el) el.textContent=visits+' visits • '+plays+' games played';
+      window.__lillyCounts={visits:visits,plays:plays};
+      if(el) el.textContent=visits+' '+(window.lillyT?window.lillyT('visits'):'visits')+' • '+plays+' '+(window.lillyT?window.lillyT('games_played'):'games played');
     });
   });
 })();
