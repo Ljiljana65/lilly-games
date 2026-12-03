@@ -1,20 +1,221 @@
 <!doctype html><html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Twisted Arrows</title>
-<style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(circle at top,#314985,#111c3c 70%);font:16px system-ui,Arial;color:#fff;display:flex;justify-content:center}main{width:min(100%,560px);padding:14px}header,footer,.stats{display:flex;justify-content:space-between;align-items:center;gap:8px}h1{margin:4px 0 8px;font-size:27px}p{color:#dce4ff;font-size:13px;margin:4px 0 12px}.pill{background:#ffffff24;border-radius:30px;padding:8px 12px;font-size:13px;font-weight:700}.stats{margin:0 0 10px}svg{display:block;width:100%;height:auto;max-height:69dvh;border:4px solid #b6c5ff;border-radius:20px;background:#f7f7ff;box-shadow:0 15px 45px #0007;touch-action:manipulation}button{background:#ffce69;border:0;border-radius:12px;padding:12px;font-size:14px;font-weight:800;color:#19223c;cursor:pointer}footer{margin-top:12px;align-items:flex-start}#msg{font-size:13px;color:#ffe6a6;min-height:38px;margin-top:8px}.line{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:6}.arrowhead{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.hit{fill:transparent;stroke:transparent;stroke-width:23;cursor:pointer}.tip{fill:transparent;cursor:pointer}.blocked{animation:shake .25s} @keyframes shake{25%{transform:translateX(3px)}75%{transform:translateX(-3px)}}.gone{opacity:0;pointer-events:none;transition:opacity .25s}#win{font-weight:800;color:#ffdc7d}</style><style id="language-style">#language-select{position:fixed;top:55px;right:12px;z-index:9999;max-width:155px;background:#18274eea;color:white;border:1px solid #fff9;border-radius:9px;padding:7px;font:13px system-ui;pointer-events:auto}#language-select option{color:#111;background:white}</style><script>window.GAME_I18N={"hr":{"title":"Naslov","level":"Razina","score":"Bodovi","missed":"Promašeno","remain":"Preostalo","best":"Rekord","play":"IGRAJ","again":"IGRAJ PONOVNO","over":"Kraj igre!","bubbleIntro":"Dodirni balončić prije nego padne. Sadržaj je tvoja nagrada! Svakih 10 uhvaćenih balončića donosi novu razinu.","bubbleHint":"Dodirni ili klikni za igru.","caught":"Uhvaćeno","bubbles":"balončića","retry":"Pokušaj ponovno!","reset":"Nova igra","starttip":"Kreni od strelica koje nisu prekrivene.","blocked":"Ova strelica je prekrivena. Prvo ukloni gornju!","good":"Odlično! Nastavi oslobađati strelice.","win":"Bravo! Razina završena!","arrowIntro":"Dodirni vrh strelice. Uklanjaj gornje strelice kako bi oslobodila donje.","language":"Jezik","treasure":"Hvataj blago","bubbleTitle":"Balončići i dijamanti","arrowsTitle":"Zavijutci","treasureIntro":"Pomiči košaru prstom i hvataj blago! Izbjegavaj bombe. Svaka razina donosi nova iznenađenja.","move":"Pomiči prst lijevo–desno","treasureEnd":"Bravo! Osvojeno bodova: {score}. Dosegnuta razina: {level}.","bubbleEnd":"Osvojeno bodova: {score}. Uhvaćeno balončića: {caught}. Pokušaj ponovno!"},"en":{"title":"Title","level":"Level","score":"Score","missed":"Missed","remain":"Remaining","best":"Best","play":"PLAY","again":"PLAY AGAIN","over":"Game over!","bubbleIntro":"Tap a bubble before it reaches the ground. Keep what is inside! Every 10 bubbles unlock a new level.","bubbleHint":"Tap or click to play.","caught":"Caught","bubbles":"bubbles","retry":"Try again!","reset":"New game","starttip":"Start with arrows that are not covered.","blocked":"This arrow is covered. Remove the top one first!","good":"Great! Keep freeing the arrows.","win":"Well done! Level complete!","arrowIntro":"Tap an arrow tip. Remove top arrows to free the ones below.","language":"Language","treasure":"Catch the Treasure","bubbleTitle":"Bubbles and Diamonds","arrowsTitle":"Twisty Arrows","treasureIntro":"Move the basket to catch treasure! Avoid bombs. Each level brings surprises.","move":"Slide your finger left and right","treasureEnd":"Well done! Score: {score}. Level reached: {level}.","bubbleEnd":"Score: {score}. Bubbles caught: {caught}. Try again!"},"fr":{"title":"Titre","level":"Niveau","score":"Score","missed":"Ratés","remain":"Restantes","best":"Record","play":"JOUER","again":"REJOUER","over":"Partie terminée !","bubbleIntro":"Touchez les bulles avant qu’elles touchent le sol. Gardez leur contenu ! Un niveau tous les 10 éclatements.","bubbleHint":"Touchez ou cliquez pour jouer.","caught":"Attrapées","bubbles":"bulles","retry":"Réessayez !","reset":"Nouvelle partie","starttip":"Commencez par les flèches dégagées.","blocked":"Cette flèche est bloquée. Retirez celle du dessus !","good":"Bravo ! Continuez à libérer les flèches.","win":"Bravo ! Niveau terminé !","arrowIntro":"Touchez la pointe d’une flèche. Retirez celles du dessus.","language":"Langue","treasure":"Attrape le trésor","bubbleTitle":"Bulles et diamants","arrowsTitle":"Flèches sinueuses","treasureIntro":"Déplacez le panier pour attraper les trésors ! Évitez les bombes.","move":"Glissez le doigt à gauche ou à droite","treasureEnd":"Bravo ! Score : {score}. Niveau atteint : {level}.","bubbleEnd":"Score : {score}. Bulles attrapées : {caught}. Réessayez !"},"de":{"title":"Titel","level":"Level","score":"Punkte","missed":"Verpasst","remain":"Übrig","best":"Rekord","play":"SPIELEN","again":"NOCHMAL","over":"Spiel vorbei!","bubbleIntro":"Tippe auf Blasen, bevor sie den Boden erreichen. Der Inhalt gehört dir! Alle 10 Blasen beginnt ein neues Level.","bubbleHint":"Tippen oder klicken zum Spielen.","caught":"Gefangen","bubbles":"Blasen","retry":"Versuche es erneut!","reset":"Neues Spiel","starttip":"Beginne mit freien Pfeilen.","blocked":"Dieser Pfeil ist verdeckt. Entferne zuerst den oberen!","good":"Super! Befreie weitere Pfeile.","win":"Geschafft! Level abgeschlossen!","arrowIntro":"Tippe auf die Pfeilspitze. Entferne obere Pfeile, um untere freizulegen.","language":"Sprache","treasure":"Fang den Schatz","bubbleTitle":"Blasen und Diamanten","arrowsTitle":"Gewundene Pfeile","treasureIntro":"Bewege den Korb und fange Schätze! Weiche Bomben aus.","move":"Finger nach links und rechts bewegen","treasureEnd":"Gut gemacht! Punkte: {score}. Erreichtes Level: {level}.","bubbleEnd":"Punkte: {score}. Gefangene Blasen: {caught}. Versuch es erneut!"},"it":{"title":"Titolo","level":"Livello","score":"Punti","missed":"Persi","remain":"Rimanenti","best":"Record","play":"GIOCA","again":"RIGIOCA","over":"Fine partita!","bubbleIntro":"Tocca le bolle prima che raggiungano il suolo. Il contenuto è tuo! Un nuovo livello ogni 10 bolle.","bubbleHint":"Tocca o clicca per giocare.","caught":"Prese","bubbles":"bolle","retry":"Riprova!","reset":"Nuova partita","starttip":"Inizia dalle frecce libere.","blocked":"Questa freccia è coperta. Rimuovi prima quella sopra!","good":"Ottimo! Continua a liberare le frecce.","win":"Bravo! Livello completato!","arrowIntro":"Tocca la punta di una freccia. Rimuovi quelle sopra per liberare le altre.","language":"Lingua","treasure":"Acchiappa il tesoro","bubbleTitle":"Bolle e diamanti","arrowsTitle":"Frecce intrecciate","treasureIntro":"Muovi il cesto e raccogli i tesori! Evita le bombe.","move":"Scorri il dito a destra e sinistra","treasureEnd":"Bravo! Punti: {score}. Livello raggiunto: {level}.","bubbleEnd":"Punti: {score}. Bolle prese: {caught}. Riprova!"},"zh":{"title":"标题","level":"关卡","score":"分数","missed":"错过","remain":"剩余","best":"最高分","play":"开始游戏","again":"再玩一次","over":"游戏结束！","bubbleIntro":"在泡泡落地前点击它！里面的奖励归你。每收集10个泡泡进入下一关。","bubbleHint":"点击屏幕开始游戏。","caught":"收集","bubbles":"个泡泡","retry":"再试一次！","reset":"新游戏","starttip":"先选择没有被覆盖的箭头。","blocked":"这支箭头被挡住了，请先移除上面的箭头！","good":"太棒了！继续解开箭头。","win":"恭喜！本关完成！","arrowIntro":"点击箭头尖端，先移除上层箭头。","language":"语言","treasure":"接住宝藏","bubbleTitle":"泡泡与钻石","arrowsTitle":"弯曲箭头","treasureIntro":"移动篮子接住宝藏！躲开炸弹。","move":"左右滑动手指","treasureEnd":"太棒了！得分：{score}。达到关卡：{level}。","bubbleEnd":"得分：{score}。收集泡泡：{caught}。再试一次！"},"es":{"title":"Título","level":"Nivel","score":"Puntos","missed":"Perdidas","remain":"Restantes","best":"Récord","play":"JUGAR","again":"JUGAR OTRA VEZ","over":"¡Fin del juego!","bubbleIntro":"Toca las burbujas antes de que caigan. ¡Lo que hay dentro es tuyo! Un nivel nuevo cada 10 burbujas.","bubbleHint":"Toca o haz clic para jugar.","caught":"Atrapadas","bubbles":"burbujas","retry":"¡Inténtalo otra vez!","reset":"Nueva partida","starttip":"Empieza por las flechas libres.","blocked":"Esta flecha está tapada. ¡Quita primero la de arriba!","good":"¡Genial! Sigue liberando flechas.","win":"¡Bien hecho! ¡Nivel superado!","arrowIntro":"Toca la punta de una flecha. Quita las superiores para liberar las inferiores.","language":"Idioma","treasure":"Atrapa el tesoro","bubbleTitle":"Burbujas y diamantes","arrowsTitle":"Flechas enredadas","treasureIntro":"¡Mueve la cesta y atrapa tesoros! Evita las bombas.","move":"Desliza el dedo a izquierda y derecha","treasureEnd":"¡Bien hecho! Puntos: {score}. Nivel: {level}.","bubbleEnd":"Puntos: {score}. Burbujas: {caught}. ¡Inténtalo otra vez!"},"pt":{"title":"Título","level":"Nível","score":"Pontos","missed":"Perdidas","remain":"Restantes","best":"Recorde","play":"JOGAR","again":"JOGAR NOVAMENTE","over":"Fim de jogo!","bubbleIntro":"Toque nas bolhas antes de caírem. O que estiver dentro é seu! Um novo nível a cada 10 bolhas.","bubbleHint":"Toque ou clique para jogar.","caught":"Pegas","bubbles":"bolhas","retry":"Tente novamente!","reset":"Novo jogo","starttip":"Comece pelas setas livres.","blocked":"Esta seta está coberta. Remova primeiro a de cima!","good":"Ótimo! Continue liberando as setas.","win":"Parabéns! Nível concluído!","arrowIntro":"Toque na ponta da seta. Remova as superiores para liberar as outras.","language":"Idioma","treasure":"Pegue o tesouro","bubbleTitle":"Bolhas e diamantes","arrowsTitle":"Setas sinuosas","treasureIntro":"Mova a cesta e pegue tesouros! Evite as bombas.","move":"Deslize o dedo para os lados","treasureEnd":"Parabéns! Pontos: {score}. Nível: {level}.","bubbleEnd":"Pontos: {score}. Bolhas: {caught}. Tente novamente!"},"ar":{"title":"العنوان","level":"المستوى","score":"النقاط","missed":"الفائت","remain":"المتبقي","best":"الرقم القياسي","play":"العب","again":"العب مجددًا","over":"انتهت اللعبة!","bubbleIntro":"المس الفقاعات قبل وصولها للأرض. محتواها جائزتك! مستوى جديد كل 10 فقاعات.","bubbleHint":"المس أو انقر للعب.","caught":"تم جمع","bubbles":"فقاعة","retry":"حاول مجددًا!","reset":"لعبة جديدة","starttip":"ابدأ بالأسهم غير المغطاة.","blocked":"هذا السهم مغطى. أزل السهم العلوي أولًا!","good":"رائع! تابع تحرير الأسهم.","win":"أحسنت! اكتمل المستوى!","arrowIntro":"المس رأس السهم وأزل الأسهم العليا لتحرير البقية.","language":"اللغة","treasure":"التقط الكنز","bubbleTitle":"الفقاعات والألماس","arrowsTitle":"الأسهم المتشابكة","treasureIntro":"حرّك السلة لالتقاط الكنوز! تجنب القنابل.","move":"حرّك إصبعك يمينًا ويسارًا","treasureEnd":"أحسنت! النقاط: {score}. المستوى: {level}.","bubbleEnd":"النقاط: {score}. الفقاعات: {caught}. حاول مجددًا!"},"hi":{"title":"शीर्षक","level":"स्तर","score":"अंक","missed":"छूटे","remain":"बाकी","best":"सर्वश्रेष्ठ","play":"खेलें","again":"फिर खेलें","over":"खेल समाप्त!","bubbleIntro":"बुलबुले ज़मीन पर गिरने से पहले छुएँ। अंदर की चीज़ आपकी! हर 10 बुलबुलों पर नया स्तर।","bubbleHint":"खेलने के लिए टैप या क्लिक करें।","caught":"पकड़े","bubbles":"बुलबुले","retry":"फिर कोशिश करें!","reset":"नया खेल","starttip":"पहले खुले तीर चुनें।","blocked":"यह तीर ढका है। पहले ऊपर वाला हटाएँ!","good":"बहुत बढ़िया! तीर खोलते रहें।","win":"शाबाश! स्तर पूरा!","arrowIntro":"तीर की नोक छुएँ। नीचे वाले तीर खोलने के लिए ऊपर वाले हटाएँ।","language":"भाषा","treasure":"खज़ाना पकड़ो","bubbleTitle":"बुलबुले और हीरे","arrowsTitle":"घुमावदार तीर","treasureIntro":"टोकरी हिलाकर खज़ाना पकड़ें! बमों से बचें।","move":"उँगली दाएँ-बाएँ चलाएँ","treasureEnd":"शाबाश! अंक: {score}। स्तर: {level}।","bubbleEnd":"अंक: {score}। बुलबुले: {caught}। फिर कोशिश करें!"},"ja":{"title":"タイトル","level":"レベル","score":"スコア","missed":"ミス","remain":"残り","best":"ベスト","play":"プレイ","again":"もう一度","over":"ゲームオーバー！","bubbleIntro":"泡が地面に落ちる前にタップ！中身はあなたのもの。10個集めるごとに次のレベルへ。","bubbleHint":"タップまたはクリックして遊ぼう。","caught":"獲得","bubbles":"個の泡","retry":"もう一度挑戦！","reset":"新しいゲーム","starttip":"重なっていない矢印から始めよう。","blocked":"この矢印は隠れています。上の矢印を先に消そう！","good":"いいね！矢印をどんどん解放しよう。","win":"クリア！レベル達成！","arrowIntro":"矢印の先端をタップ。上の矢印を消して下の矢印を解放しよう。","language":"言語","treasure":"お宝キャッチ","bubbleTitle":"泡とダイヤ","arrowsTitle":"くねくね矢印","treasureIntro":"カゴを動かしてお宝をキャッチ！爆弾を避けよう。","move":"指を左右に動かそう","treasureEnd":"お見事！スコア：{score}。到達レベル：{level}。","bubbleEnd":"スコア：{score}。泡：{caught}。もう一度！"},"ru":{"title":"Название","level":"Уровень","score":"Очки","missed":"Пропущено","remain":"Осталось","best":"Рекорд","play":"ИГРАТЬ","again":"ИГРАТЬ СНОВА","over":"Игра окончена!","bubbleIntro":"Лопайте пузырьки, пока они не упали на землю. Содержимое — ваша награда! Каждые 10 пузырьков открывают новый уровень.","bubbleHint":"Нажмите, чтобы начать игру.","caught":"Поймано","bubbles":"пузырьков","retry":"Попробуйте ещё раз!","reset":"Новая игра","starttip":"Начните со стрелок, которые не перекрыты.","blocked":"Эта стрелка закрыта. Сначала уберите верхнюю!","good":"Отлично! Продолжайте освобождать стрелки.","win":"Молодец! Уровень пройден!","arrowIntro":"Нажмите на кончик стрелки. Убирайте верхние стрелки, чтобы освободить нижние.","language":"Язык","treasure":"Лови сокровища","bubbleTitle":"Пузырьки и бриллианты","arrowsTitle":"Извилистые стрелки","treasureIntro":"Двигайте корзину и ловите сокровища! Избегайте бомб. На каждом уровне — новые сюрпризы.","move":"Ведите пальцем влево и вправо","treasureEnd":"Отлично! Очки: {score}. Достигнут уровень: {level}.","bubbleEnd":"Очки: {score}. Поймано пузырьков: {caught}. Попробуйте ещё раз!"}};window.gameLang=(function(){let saved='';try{saved=localStorage.getItem('game_language')||''}catch(e){}let candidate=(saved||navigator.language||'hr').toLowerCase().split('-')[0];return GAME_I18N[candidate]?candidate:'en'})();window.T=function(k,args){let s=(GAME_I18N[gameLang]||GAME_I18N.en)[k]||GAME_I18N.en[k]||k;return s.replace(/\{(\w+)\}/g,(_,a)=>args&&args[a]!=null?args[a]:'')};window.setGameLanguage=function(lang){window.gameLang=lang;try{localStorage.setItem('game_language',lang)}catch(e){}document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.dispatchEvent(new Event('gamelanguagechange'))};document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('select');s.id='language-select';s.setAttribute('aria-label','Language');const names={hr:'🇭🇷 Hrvatski',en:'🇬🇧 English',fr:'🇫🇷 Français',de:'🇩🇪 Deutsch',it:'🇮🇹 Italiano',zh:'🇨🇳 中文',es:'🇪🇸 Español',pt:'🇵🇹 Português',ar:'🇸🇦 العربية',hi:'🇮🇳 हिन्दी',ja:'🇯🇵 日本語',ru:'🇷🇺 Русский'};Object.keys(names).forEach(l=>{let o=document.createElement('option');o.value=l;o.textContent=names[l];s.appendChild(o)});s.value=gameLang;s.addEventListener('change',()=>setGameLanguage(s.value));document.body.appendChild(s);setGameLanguage(gameLang)});</script></head>
-<body><main><header><h1>➰ Zavijutci</h1><span class="pill" id="level">Razina 1</span></header><p>Dodirni vrh strelice. Uklanjaj gornje strelice kako bi oslobodila one ispod. Skupljaj bodove i otključavaj nove razine!</p><div class="stats"><span class="pill" id="count"></span><span class="pill" id="score"></span><span class="pill" id="best"></span></div><svg id="board" viewBox="0 0 400 560" role="img" aria-label="Zavijene strelice, slagalica"></svg><footer><div id="msg" aria-live="polite"></div><button id="reset">Nova igra ↻</button></footer></main>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(circle at top,#314985,#111c3c 70%);font:16px system-ui,Arial;color:#fff;display:flex;justify-content:center}main{width:min(100%,560px);padding:14px}header,footer,.stats{display:flex;justify-content:space-between;align-items:center;gap:8px}h1{margin:4px 0 8px;font-size:27px}p{color:#dce4ff;font-size:13px;margin:4px 0 12px}.pill{background:#ffffff24;border-radius:30px;padding:8px 12px;font-size:13px;font-weight:700}.stats{margin:0 0 10px;flex-wrap:wrap}#board-wrap{position:relative}canvas{display:block;width:100%;border:4px solid #b6c5ff;border-radius:20px;background:#0d1430;box-shadow:0 15px 45px #0007;touch-action:none}#panel{position:absolute;inset:0;background:#0b0e24d9;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;border-radius:20px;z-index:5}#panel.hidden{display:none}#panel h2{margin:0 0 10px;color:#ffdc72;font-size:28px}#panel p{color:#e8ecff;font-size:15px;line-height:1.5}button{background:#ffce69;border:0;border-radius:12px;padding:12px 16px;font-size:14px;font-weight:800;color:#19223c;cursor:pointer}footer{margin-top:12px;align-items:flex-start}.btnrow{display:flex;gap:8px;flex-shrink:0}#msg{font-size:13px;color:#ffe6a6;min-height:38px;margin-top:8px;flex:1}</style><style id="language-style">#language-select{position:fixed;top:55px;right:12px;z-index:9999;max-width:155px;background:#18274eea;color:white;border:1px solid #fff9;border-radius:9px;padding:7px;font:13px system-ui;pointer-events:auto}#language-select option{color:#111;background:white}</style><script>window.GAME_I18N={"hr":{"title":"Naslov","level":"Razina","score":"Bodovi","missed":"Promašeno","remain":"Preostalo","best":"Rekord","play":"IGRAJ","again":"IGRAJ PONOVNO","over":"Kraj igre!","bubbleIntro":"Dodirni balončić prije nego padne. Sadržaj je tvoja nagrada! Svakih 10 uhvaćenih balončića donosi novu razinu.","bubbleHint":"Dodirni ili klikni za igru.","caught":"Uhvaćeno","bubbles":"balončića","retry":"Pokušaj ponovno!","reset":"Nova igra","starttip":"Kreni od strelica koje nisu prekrivene.","blocked":"Ova strelica je prekrivena. Prvo ukloni gornju!","good":"Odlično! Nastavi oslobađati strelice.","win":"Bravo! Razina završena!","arrowIntro":"Dodirni vrh strelice. Uklanjaj gornje strelice kako bi oslobodila donje.","language":"Jezik","treasure":"Hvataj blago","bubbleTitle":"Balončići i dijamanti","arrowsTitle":"Zavijutci","treasureIntro":"Pomiči košaru prstom i hvataj blago! Izbjegavaj bombe. Svaka razina donosi nova iznenađenja.","move":"Pomiči prst lijevo–desno","treasureEnd":"Bravo! Osvojeno bodova: {score}. Dosegnuta razina: {level}.","bubbleEnd":"Osvojeno bodova: {score}. Uhvaćeno balončića: {caught}. Pokušaj ponovno!"},"en":{"title":"Title","level":"Level","score":"Score","missed":"Missed","remain":"Remaining","best":"Best","play":"PLAY","again":"PLAY AGAIN","over":"Game over!","bubbleIntro":"Tap a bubble before it reaches the ground. Keep what is inside! Every 10 bubbles unlock a new level.","bubbleHint":"Tap or click to play.","caught":"Caught","bubbles":"bubbles","retry":"Try again!","reset":"New game","starttip":"Start with arrows that are not covered.","blocked":"This arrow is covered. Remove the top one first!","good":"Great! Keep freeing the arrows.","win":"Well done! Level complete!","arrowIntro":"Tap an arrow tip. Remove top arrows to free the ones below.","language":"Language","treasure":"Catch the Treasure","bubbleTitle":"Bubbles and Diamonds","arrowsTitle":"Twisty Arrows","treasureIntro":"Move the basket to catch treasure! Avoid bombs. Each level brings surprises.","move":"Slide your finger left and right","treasureEnd":"Well done! Score: {score}. Level reached: {level}.","bubbleEnd":"Score: {score}. Bubbles caught: {caught}. Try again!"},"fr":{"title":"Titre","level":"Niveau","score":"Score","missed":"Ratés","remain":"Restantes","best":"Record","play":"JOUER","again":"REJOUER","over":"Partie terminée !","bubbleIntro":"Touchez les bulles avant qu’elles touchent le sol. Gardez leur contenu ! Un niveau tous les 10 éclatements.","bubbleHint":"Touchez ou cliquez pour jouer.","caught":"Attrapées","bubbles":"bulles","retry":"Réessayez !","reset":"Nouvelle partie","starttip":"Commencez par les flèches dégagées.","blocked":"Cette flèche est bloquée. Retirez celle du dessus !","good":"Bravo ! Continuez à libérer les flèches.","win":"Bravo ! Niveau terminé !","arrowIntro":"Touchez la pointe d’une flèche. Retirez celles du dessus.","language":"Langue","treasure":"Attrape le trésor","bubbleTitle":"Bulles et diamants","arrowsTitle":"Flèches sinueuses","treasureIntro":"Déplacez le panier pour attraper les trésors ! Évitez les bombes.","move":"Glissez le doigt à gauche ou à droite","treasureEnd":"Bravo ! Score : {score}. Niveau atteint : {level}.","bubbleEnd":"Score : {score}. Bulles attrapées : {caught}. Réessayez !"},"de":{"title":"Titel","level":"Level","score":"Punkte","missed":"Verpasst","remain":"Übrig","best":"Rekord","play":"SPIELEN","again":"NOCHMAL","over":"Spiel vorbei!","bubbleIntro":"Tippe auf Blasen, bevor sie den Boden erreichen. Der Inhalt gehört dir! Alle 10 Blasen beginnt ein neues Level.","bubbleHint":"Tippen oder klicken zum Spielen.","caught":"Gefangen","bubbles":"Blasen","retry":"Versuche es erneut!","reset":"Neues Spiel","starttip":"Beginne mit freien Pfeilen.","blocked":"Dieser Pfeil ist verdeckt. Entferne zuerst den oberen!","good":"Super! Befreie weitere Pfeile.","win":"Geschafft! Level abgeschlossen!","arrowIntro":"Tippe auf die Pfeilspitze. Entferne obere Pfeile, um untere freizulegen.","language":"Sprache","treasure":"Fang den Schatz","bubbleTitle":"Blasen und Diamanten","arrowsTitle":"Gewundene Pfeile","treasureIntro":"Bewege den Korb und fange Schätze! Weiche Bomben aus.","move":"Finger nach links und rechts bewegen","treasureEnd":"Gut gemacht! Punkte: {score}. Erreichtes Level: {level}.","bubbleEnd":"Punkte: {score}. Gefangene Blasen: {caught}. Versuch es erneut!"},"it":{"title":"Titolo","level":"Livello","score":"Punti","missed":"Persi","remain":"Rimanenti","best":"Record","play":"GIOCA","again":"RIGIOCA","over":"Fine partita!","bubbleIntro":"Tocca le bolle prima che raggiungano il suolo. Il contenuto è tuo! Un nuovo livello ogni 10 bolle.","bubbleHint":"Tocca o clicca per giocare.","caught":"Prese","bubbles":"bolle","retry":"Riprova!","reset":"Nuova partita","starttip":"Inizia dalle frecce libere.","blocked":"Questa freccia è coperta. Rimuovi prima quella sopra!","good":"Ottimo! Continua a liberare le frecce.","win":"Bravo! Livello completato!","arrowIntro":"Tocca la punta di una freccia. Rimuovi quelle sopra per liberare le altre.","language":"Lingua","treasure":"Acchiappa il tesoro","bubbleTitle":"Bolle e diamanti","arrowsTitle":"Frecce intrecciate","treasureIntro":"Muovi il cesto e raccogli i tesori! Evita le bombe.","move":"Scorri il dito a destra e sinistra","treasureEnd":"Bravo! Punti: {score}. Livello raggiunto: {level}.","bubbleEnd":"Punti: {score}. Bolle prese: {caught}. Riprova!"},"zh":{"title":"标题","level":"关卡","score":"分数","missed":"错过","remain":"剩余","best":"最高分","play":"开始游戏","again":"再玩一次","over":"游戏结束！","bubbleIntro":"在泡泡落地前点击它！里面的奖励归你。每收集10个泡泡进入下一关。","bubbleHint":"点击屏幕开始游戏。","caught":"收集","bubbles":"个泡泡","retry":"再试一次！","reset":"新游戏","starttip":"先选择没有被覆盖的箭头。","blocked":"这支箭头被挡住了，请先移除上面的箭头！","good":"太棒了！继续解开箭头。","win":"恭喜！本关完成！","arrowIntro":"点击箭头尖端，先移除上层箭头。","language":"语言","treasure":"接住宝藏","bubbleTitle":"泡泡与钻石","arrowsTitle":"弯曲箭头","treasureIntro":"移动篮子接住宝藏！躲开炸弹。","move":"左右滑动手指","treasureEnd":"太棒了！得分：{score}。达到关卡：{level}。","bubbleEnd":"得分：{score}。收集泡泡：{caught}。再试一次！"},"es":{"title":"Título","level":"Nivel","score":"Puntos","missed":"Perdidas","remain":"Restantes","best":"Récord","play":"JUGAR","again":"JUGAR OTRA VEZ","over":"¡Fin del juego!","bubbleIntro":"Toca las burbujas antes de que caigan. ¡Lo que hay dentro es tuyo! Un nivel nuevo cada 10 burbujas.","bubbleHint":"Toca o haz clic para jugar.","caught":"Atrapadas","bubbles":"burbujas","retry":"¡Inténtalo otra vez!","reset":"Nueva partida","starttip":"Empieza por las flechas libres.","blocked":"Esta flecha está tapada. ¡Quita primero la de arriba!","good":"¡Genial! Sigue liberando flechas.","win":"¡Bien hecho! ¡Nivel superado!","arrowIntro":"Toca la punta de una flecha. Quita las superiores para liberar las inferiores.","language":"Idioma","treasure":"Atrapa el tesoro","bubbleTitle":"Burbujas y diamantes","arrowsTitle":"Flechas enredadas","treasureIntro":"¡Mueve la cesta y atrapa tesoros! Evita las bombas.","move":"Desliza el dedo a izquierda y derecha","treasureEnd":"¡Bien hecho! Puntos: {score}. Nivel: {level}.","bubbleEnd":"Puntos: {score}. Burbujas: {caught}. ¡Inténtalo otra vez!"},"pt":{"title":"Título","level":"Nível","score":"Pontos","missed":"Perdidas","remain":"Restantes","best":"Recorde","play":"JOGAR","again":"JOGAR NOVAMENTE","over":"Fim de jogo!","bubbleIntro":"Toque nas bolhas antes de caírem. O que estiver dentro é seu! Um novo nível a cada 10 bolhas.","bubbleHint":"Toque ou clique para jogar.","caught":"Pegas","bubbles":"bolhas","retry":"Tente novamente!","reset":"Novo jogo","starttip":"Comece pelas setas livres.","blocked":"Esta seta está coberta. Remova primeiro a de cima!","good":"Ótimo! Continue liberando as setas.","win":"Parabéns! Nível concluído!","arrowIntro":"Toque na ponta da seta. Remova as superiores para liberar as outras.","language":"Idioma","treasure":"Pegue o tesouro","bubbleTitle":"Bolhas e diamantes","arrowsTitle":"Setas sinuosas","treasureIntro":"Mova a cesta e pegue tesouros! Evite as bombas.","move":"Deslize o dedo para os lados","treasureEnd":"Parabéns! Pontos: {score}. Nível: {level}.","bubbleEnd":"Pontos: {score}. Bolhas: {caught}. Tente novamente!"},"ar":{"title":"العنوان","level":"المستوى","score":"النقاط","missed":"الفائت","remain":"المتبقي","best":"الرقم القياسي","play":"العب","again":"العب مجددًا","over":"انتهت اللعبة!","bubbleIntro":"المس الفقاعات قبل وصولها للأرض. محتواها جائزتك! مستوى جديد كل 10 فقاعات.","bubbleHint":"المس أو انقر للعب.","caught":"تم جمع","bubbles":"فقاعة","retry":"حاول مجددًا!","reset":"لعبة جديدة","starttip":"ابدأ بالأسهم غير المغطاة.","blocked":"هذا السهم مغطى. أزل السهم العلوي أولًا!","good":"رائع! تابع تحرير الأسهم.","win":"أحسنت! اكتمل المستوى!","arrowIntro":"المس رأس السهم وأزل الأسهم العليا لتحرير البقية.","language":"اللغة","treasure":"التقط الكنز","bubbleTitle":"الفقاعات والألماس","arrowsTitle":"الأسهم المتشابكة","treasureIntro":"حرّك السلة لالتقاط الكنوز! تجنب القنابل.","move":"حرّك إصبعك يمينًا ويسارًا","treasureEnd":"أحسنت! النقاط: {score}. المستوى: {level}.","bubbleEnd":"النقاط: {score}. الفقاعات: {caught}. حاول مجددًا!"},"hi":{"title":"शीर्षक","level":"स्तर","score":"अंक","missed":"छूटे","remain":"बाकी","best":"सर्वश्रेष्ठ","play":"खेलें","again":"फिर खेलें","over":"खेल समाप्त!","bubbleIntro":"बुलबुले ज़मीन पर गिरने से पहले छुएँ। अंदर की चीज़ आपकी! हर 10 बुलबुलों पर नया स्तर।","bubbleHint":"खेलने के लिए टैप या क्लिक करें।","caught":"पकड़े","bubbles":"बुलबुले","retry":"फिर कोशिश करें!","reset":"नया खेल","starttip":"पहले खुले तीर चुनें।","blocked":"यह तीर ढका है। पहले ऊपर वाला हटाएँ!","good":"बहुत बढ़िया! तीर खोलते रहें।","win":"शाबाश! स्तर पूरा!","arrowIntro":"तीर की नोक छुएँ। नीचे वाले तीर खोलने के लिए ऊपर वाले हटाएँ।","language":"भाषा","treasure":"खज़ाना पकड़ो","bubbleTitle":"बुलबुले और हीरे","arrowsTitle":"घुमावदार तीर","treasureIntro":"टोकरी हिलाकर खज़ाना पकड़ें! बमों से बचें।","move":"उँगली दाएँ-बाएँ चलाएँ","treasureEnd":"शाबाश! अंक: {score}। स्तर: {level}।","bubbleEnd":"अंक: {score}। बुलबुले: {caught}। फिर कोशिश करें!"},"ja":{"title":"タイトル","level":"レベル","score":"スコア","missed":"ミス","remain":"残り","best":"ベスト","play":"プレイ","again":"もう一度","over":"ゲームオーバー！","bubbleIntro":"泡が地面に落ちる前にタップ！中身はあなたのもの。10個集めるごとに次のレベルへ。","bubbleHint":"タップまたはクリックして遊ぼう。","caught":"獲得","bubbles":"個の泡","retry":"もう一度挑戦！","reset":"新しいゲーム","starttip":"重なっていない矢印から始めよう。","blocked":"この矢印は隠れています。上の矢印を先に消そう！","good":"いいね！矢印をどんどん解放しよう。","win":"クリア！レベル達成！","arrowIntro":"矢印の先端をタップ。上の矢印を消して下の矢印を解放しよう。","language":"言語","treasure":"お宝キャッチ","bubbleTitle":"泡とダイヤ","arrowsTitle":"くねくね矢印","treasureIntro":"カゴを動かしてお宝をキャッチ！爆弾を避けよう。","move":"指を左右に動かそう","treasureEnd":"お見事！スコア：{score}。到達レベル：{level}。","bubbleEnd":"スコア：{score}。泡：{caught}。もう一度！"},"ru":{"title":"Название","level":"Уровень","score":"Очки","missed":"Пропущено","remain":"Осталось","best":"Рекорд","play":"ИГРАТЬ","again":"ИГРАТЬ СНОВА","over":"Игра окончена!","bubbleIntro":"Лопайте пузырьки, пока они не упали на землю. Содержимое — ваша награда! Каждые 10 пузырьков открывают новый уровень.","bubbleHint":"Нажмите, чтобы начать игру.","caught":"Поймано","bubbles":"пузырьков","retry":"Попробуйте ещё раз!","reset":"Новая игра","starttip":"Начните со стрелок, которые не перекрыты.","blocked":"Эта стрелка закрыта. Сначала уберите верхнюю!","good":"Отлично! Продолжайте освобождать стрелки.","win":"Молодец! Уровень пройден!","arrowIntro":"Нажмите на кончик стрелки. Убирайте верхние стрелки, чтобы освободить нижние.","language":"Язык","treasure":"Лови сокровища","bubbleTitle":"Пузырьки и бриллианты","arrowsTitle":"Извилистые стрелки","treasureIntro":"Двигайте корзину и ловите сокровища! Избегайте бомб. На каждом уровне — новые сюрпризы.","move":"Ведите пальцем влево и вправо","treasureEnd":"Отлично! Очки: {score}. Достигнут уровень: {level}.","bubbleEnd":"Очки: {score}. Поймано пузырьков: {caught}. Попробуйте ещё раз!"}};window.gameLang=(function(){let saved='';try{saved=localStorage.getItem('game_language')||''}catch(e){}let candidate=(saved||navigator.language||'hr').toLowerCase().split('-')[0];return GAME_I18N[candidate]?candidate:'en'})();window.T=function(k,args){let s=(GAME_I18N[gameLang]||GAME_I18N.en)[k]||GAME_I18N.en[k]||k;return s.replace(/\{(\w+)\}/g,(_,a)=>args&&args[a]!=null?args[a]:'')};window.setGameLanguage=function(lang){window.gameLang=lang;try{localStorage.setItem('game_language',lang)}catch(e){}document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.dispatchEvent(new Event('gamelanguagechange'))};document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('select');s.id='language-select';s.setAttribute('aria-label','Language');const names={hr:'🇭🇷 Hrvatski',en:'🇬🇧 English',fr:'🇫🇷 Français',de:'🇩🇪 Deutsch',it:'🇮🇹 Italiano',zh:'🇨🇳 中文',es:'🇪🇸 Español',pt:'🇵🇹 Português',ar:'🇸🇦 العربية',hi:'🇮🇳 हिन्दी',ja:'🇯🇵 日本語',ru:'🇷🇺 Русский'};Object.keys(names).forEach(l=>{let o=document.createElement('option');o.value=l;o.textContent=names[l];s.appendChild(o)});s.value=gameLang;s.addEventListener('change',()=>setGameLanguage(s.value));document.body.appendChild(s);setGameLanguage(gameLang)});</script></head>
+<body><main><header><h1 id="h1">🏹 Twisted Arrows</h1><span class="pill" id="level"></span></header><p id="intro"></p><div class="stats"><span class="pill" id="count"></span><span class="pill" id="score"></span><span class="pill" id="best"></span><span class="pill" id="hearts"></span></div><div id="board-wrap"><canvas id="board"></canvas><div id="panel"><h2 id="panel-title"></h2><p id="panel-msg"></p><button id="start"></button></div></div><footer><div id="msg" aria-live="polite"></div><div class="btnrow"><button id="hint"></button><button id="reset"></button></div></footer></main>
 <script>
-'use strict';
-const svg=document.getElementById('board'),NS='http://www.w3.org/2000/svg',colors=['#e65a8c','#3b9dca','#8755c6','#ee9843','#38a77c','#db6370','#5972d4','#ac72b5'];
-let level=1,score=0,best=0,arrows=[],locked=false;
-try{best=Number(localStorage.getItem('zavijutci_best')||0)||0}catch(e){}
-function E(tag,attrs,parent=svg){let n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));parent.appendChild(n);return n}
-function pts(i,n){const y=43+i*(465/Math.max(n-1,1)),reverse=(i+level)%2===0,from=reverse?22:378,to=reverse?378:22;let a=[[from,y]];for(let j=1;j<=6;j++){let t=j/7;let wave=Math.sin(t*Math.PI*3+(i*1.73))* (17+(i%3)*8);a.push([from+(to-from)*t,Math.max(22,Math.min(538,y+wave))])}a.push([to,y]);return a}
-function path(a){let s=`M${a[0][0]} ${a[0][1]}`;for(let i=1;i<a.length;i++){let p=a[i-1],q=a[i],m=(p[0]+q[0])/2;s+=` C${m} ${p[1]} ${m} ${q[1]} ${q[0]} ${q[1]}`}return s}
-function near(a,b){for(let x of a)for(let y of b){let dx=x[0]-y[0],dy=x[1]-y[1];if(dx*dx+dy*dy<420)return true}return false}
-function samples(points){let r=[];for(let i=1;i<points.length;i++){let p=points[i-1],q=points[i];for(let t=0;t<=1;t+=.12)r.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t])}return r}
-function update(){document.getElementById('level').textContent=T('level')+' '+level;document.getElementById('count').textContent=T('remain')+': '+arrows.filter(a=>!a.done).length;document.getElementById('score').textContent=T('score')+': '+score;document.getElementById('best').textContent=T('best')+': '+best}
-function draw(){svg.replaceChildren();arrows=[];locked=false;const n=Math.min(18,9+level*2);for(let i=0;i<n;i++){let p=pts(i,n),s=samples(p),d=path(p),g=E('g',{'data-arrow':i}),color=colors[(i+level)%colors.length];E('path',{d,class:'line',stroke:'#fff','stroke-width':13},g);E('path',{d,class:'line',stroke:color},g);let end=p.at(-1),prev=p.at(-2),angle=Math.atan2(end[1]-prev[1],end[0]-prev[0]),L=15;let a=[end[0]-L*Math.cos(angle-.6),end[1]-L*Math.sin(angle-.6)],b=[end[0]-L*Math.cos(angle+.6),end[1]-L*Math.sin(angle+.6)];E('path',{d:`M${a[0]} ${a[1]} L${end[0]} ${end[1]} L${b[0]} ${b[1]}`,class:'arrowhead',stroke:color},g);E('path',{d,class:'hit'},g);E('circle',{cx:end[0],cy:end[1],r:19,class:'tip','aria-label':'Odaberi strelicu'},g);g.addEventListener('click',()=>pick(i));arrows.push({g,s,done:false})}update();document.getElementById('msg').textContent=T('starttip')}
-function pick(i){if(locked||arrows[i].done)return;const a=arrows[i];const above=arrows.some((b,j)=>j>i&&!b.done&&near(a.s,b.s));if(above){a.g.classList.remove('blocked');void a.g.getBoundingClientRect();a.g.classList.add('blocked');document.getElementById('msg').textContent=T('blocked');return}a.done=true;a.g.classList.add('gone');score+=10*level;best=Math.max(best,score);try{localStorage.setItem('zavijutci_best',best)}catch(e){}update();if(arrows.every(x=>x.done)){locked=true;score+=100*level;best=Math.max(best,score);try{localStorage.setItem('zavijutci_best',best)}catch(e){}update();document.getElementById('msg').innerHTML='<span id="win">'+T('win')+' 🎉</span>';setTimeout(()=>{level++;draw()},1300)}else document.getElementById('msg').textContent=T('good')+' ✨'}
-function translate(){document.querySelector('h1').textContent='➰ '+T('arrowsTitle');document.querySelector('main>p').textContent=T('arrowIntro');document.getElementById('reset').textContent=T('reset')+' ↻';update();if(!locked)document.getElementById('msg').textContent=T('starttip')}document.addEventListener('gamelanguagechange',translate);document.getElementById('reset').addEventListener('click',()=>{level=1;score=0;draw()});draw();
+(function(){
+"use strict";
+/*__LOGIC_START__*/
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var DIRS=[[0,-1],[1,0],[0,1],[-1,0]]; /* up, right, down, left */
+function rayClearOn(grid,cols,rows,c,r,d){
+  var dx=DIRS[d][0], dy=DIRS[d][1];
+  var x=c+dx, y=r+dy;
+  while(x>=0&&x<cols&&y>=0&&y<rows){ if(grid[y][x]) return false; x+=dx; y+=dy; }
+  return true;
+}
+function genBoard(cols,rows,ncolors){
+  var grid=[], r, c;
+  for(r=0;r<rows;r++){ var row=[]; for(c=0;c<cols;c++) row.push(null); grid.push(row); }
+  /* Cells are visited deepest-first (shuffled within each depth layer): a cell may
+     be placed only if its ray to the edge passes through no already-placed arrow,
+     so the board is always solvable (forward solution = reverse placement order).
+     Deepest-first ordering lets every cell find a working direction — outward rays
+     cross only not-yet-placed shallower cells — giving a fully packed board. */
+  var cells=[];
+  for(r=0;r<rows;r++) for(c=0;c<cols;c++)
+    cells.push([c,r,Math.min(c,r,cols-1-c,rows-1-r)]);
+  shuffle(cells);
+  cells.sort(function(a,b){ return b[2]-a[2]; });
+  for(var i=0;i<cells.length;i++){
+    c=cells[i][0]; r=cells[i][1];
+    var dirs=shuffle([0,1,2,3]);
+    for(var k=0;k<dirs.length;k++){
+      if(rayClearOn(grid,cols,rows,c,r,dirs[k])){
+        grid[r][c]={d:dirs[k],color:Math.floor(Math.random()*ncolors)};
+        break;
+      }
+    }
+  }
+  return grid;
+}
+function solveBoard(grid,cols,rows){
+  var g=grid.map(function(row){return row.slice();});
+  var left=0, r, c;
+  for(r=0;r<rows;r++) for(c=0;c<cols;c++) if(g[r][c]) left++;
+  var progress=true;
+  while(left>0&&progress){
+    progress=false;
+    for(r=0;r<rows;r++) for(c=0;c<cols;c++){
+      if(g[r][c]&&rayClearOn(g,cols,rows,c,r,g[r][c].d)){ g[r][c]=null; left--; progress=true; }
+    }
+  }
+  return left===0;
+}
+/*__LOGIC_END__*/
+
+var PALETTE=['#ff8fb5','#6ee7ff','#ffd166','#c39bff','#7dffb0','#ffab7a'];
+var cv=document.getElementById('board'), ctx=cv.getContext('2d');
+var levelEl=document.getElementById('level'), countEl=document.getElementById('count'),
+    scoreEl=document.getElementById('score'), bestEl=document.getElementById('best'),
+    heartsEl=document.getElementById('hearts'), msgEl=document.getElementById('msg'),
+    panel=document.getElementById('panel'), panelTitle=document.getElementById('panel-title'),
+    panelMsg=document.getElementById('panel-msg'), startBtn=document.getElementById('start'),
+    hintBtn=document.getElementById('hint'), resetBtn=document.getElementById('reset'),
+    introEl=document.getElementById('intro'), h1El=document.getElementById('h1');
+var level=1, score=0, best=0, hearts=3, hints=3, remaining=0, playing=false, mode='start';
+try{ best=parseInt(localStorage.getItem('twisted_best')||'0',10)||0; }catch(e){}
+var cols=7, rows=9, grid=null, cell=40, W=0, H=0;
+var leaving=[], shake=null, flash=null, hintMark=null;
+
+function dimsFor(lv){ cols=Math.min(11,6+lv); rows=Math.min(13,8+lv); }
+function distToEdge(c,r,d){
+  if(d===0) return r+1;
+  if(d===2) return rows-r;
+  if(d===3) return c+1;
+  return cols-c;
+}
+function fit(){
+  var wrap=document.getElementById('board-wrap');
+  var w=wrap.clientWidth||300;
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  cell=w/cols; W=w; H=cell*rows;
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  cv.style.height=H+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function newLevel(lv){
+  level=lv; dimsFor(lv); hearts=3; hints=3;
+  grid=genBoard(cols,rows,PALETTE.length);
+  remaining=0;
+  for(var r=0;r<rows;r++) for(var c=0;c<cols;c++) if(grid[r][c]) remaining++;
+  leaving=[]; shake=null; flash=null; hintMark=null;
+  fit(); updateHUD();
+}
+function updateHUD(){
+  levelEl.textContent=T('level')+' '+level;
+  countEl.textContent=T('remain')+': '+remaining;
+  scoreEl.textContent=T('score')+': '+score;
+  bestEl.textContent=T('best')+': '+best;
+  heartsEl.textContent='❤️'.repeat(hearts)+'🖤'.repeat(Math.max(0,3-hearts));
+  hintBtn.textContent='💡 ×'+hints;
+}
+function setPanel(){
+  if(mode==='start'){ panelTitle.textContent=T('arrowsTitle'); panelMsg.textContent=T('arrowIntro'); startBtn.textContent=T('play'); }
+  else if(mode==='next'){ panelTitle.textContent=T('win'); panelMsg.textContent=T('treasureEnd',{score:score,level:level}); startBtn.textContent=T('play'); }
+  else { panelTitle.textContent=T('over'); panelMsg.textContent=T('treasureEnd',{score:score,level:level}); startBtn.textContent=T('again'); }
+}
+function refreshTexts(){
+  h1El.textContent='🏹 '+T('arrowsTitle');
+  introEl.textContent=T('arrowIntro');
+  resetBtn.textContent=T('reset');
+  updateHUD(); setPanel();
+}
+function drawArrowAt(cx,cy,a,color,alpha){
+  ctx.save();
+  ctx.globalAlpha=alpha;
+  ctx.translate(cx,cy);
+  ctx.rotate(a.d*Math.PI/2);
+  ctx.strokeStyle=color; ctx.fillStyle=color;
+  ctx.lineWidth=cell*0.27; ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.beginPath(); ctx.moveTo(0,cell*0.30); ctx.lineTo(0,-cell*0.06); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(0,-cell*0.38); ctx.lineTo(-cell*0.22,-cell*0.05); ctx.lineTo(cell*0.22,-cell*0.05);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function draw(now){
+  ctx.clearRect(0,0,W,H);
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#131d42'); g.addColorStop(1,'#0a0f2a');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(255,255,255,0.05)';
+  var r, c;
+  for(r=0;r<rows;r++) for(c=0;c<cols;c++){
+    ctx.beginPath(); ctx.arc((c+0.5)*cell,(r+0.5)*cell,Math.max(1.5,cell*0.045),0,7); ctx.fill();
+  }
+  for(r=0;r<rows;r++) for(c=0;c<cols;c++){
+    var a=grid?grid[r][c]:null;
+    if(!a) continue;
+    var cx=(c+0.5)*cell, cy=(r+0.5)*cell;
+    if(shake&&shake.c===c&&shake.r===r&&now<shake.until) cx+=Math.sin(now/18)*cell*0.09;
+    var color=PALETTE[a.color];
+    if(flash&&flash.c===c&&flash.r===r&&now<flash.until) color='#ff5252';
+    drawArrowAt(cx,cy,a,color,1);
+  }
+  for(var i=leaving.length-1;i>=0;i--){
+    var L=leaving[i], p=(now-L.t0)/170;
+    if(p>=1){ leaving.splice(i,1); continue; }
+    drawArrowAt((L.c+0.5)*cell+DIRS[L.d][0]*p*L.dist*cell,
+                (L.r+0.5)*cell+DIRS[L.d][1]*p*L.dist*cell,
+                L, PALETTE[L.color], 1-p*0.75);
+  }
+  if(hintMark&&now<hintMark.until){
+    var hp=0.5+0.5*Math.sin(now/130);
+    ctx.strokeStyle='rgba(255,209,102,'+(0.55+0.45*hp)+')';
+    ctx.lineWidth=3+2*hp;
+    ctx.strokeRect(hintMark.c*cell+3,hintMark.r*cell+3,cell-6,cell-6);
+  }
+  requestAnimationFrame(draw);
+}
+function levelComplete(){
+  playing=false; mode='next'; setPanel(); panel.classList.remove('hidden');
+}
+function gameOver(){
+  playing=false; mode='retry'; setPanel(); panel.classList.remove('hidden');
+}
+cv.addEventListener('pointerdown',function(e){
+  if(!playing||!grid) return;
+  var rect=cv.getBoundingClientRect();
+  var x=(e.clientX-rect.left)*(W/rect.width), y=(e.clientY-rect.top)*(H/rect.height);
+  var c=Math.floor(x/cell), r=Math.floor(y/cell);
+  if(c<0||c>=cols||r<0||r>=rows) return;
+  var a=grid[r][c];
+  if(!a) return;
+  if(rayClearOn(grid,cols,rows,c,r,a.d)){
+    grid[r][c]=null; remaining--; score+=10;
+    leaving.push({c:c,r:r,d:a.d,color:a.color,t0:performance.now(),dist:distToEdge(c,r,a.d)+0.8});
+    msgEl.textContent='';
+    if(score>best){ best=score; try{ localStorage.setItem('twisted_best',''+best); }catch(err){} }
+    updateHUD();
+    if(remaining===0) levelComplete();
+  } else {
+    var dx=DIRS[a.d][0], dy=DIRS[a.d][1], bx=c+dx, by=r+dy;
+    while(bx>=0&&bx<cols&&by>=0&&by<rows&&!grid[by][bx]){ bx+=dx; by+=dy; }
+    shake={c:c,r:r,until:performance.now()+260};
+    if(bx>=0&&bx<cols&&by>=0&&by<rows) flash={c:bx,r:by,until:performance.now()+380};
+    hearts--;
+    msgEl.textContent=T('blocked');
+    updateHUD();
+    if(hearts<=0) gameOver();
+  }
+});
+startBtn.addEventListener('click',function(){
+  panel.classList.add('hidden');
+  if(mode==='next'){ newLevel(level+1); }
+  else if(mode==='retry'){ score=0; msgEl.textContent=''; newLevel(1); }
+  mode='play'; playing=true;
+});
+resetBtn.addEventListener('click',function(){
+  score=0; msgEl.textContent=''; mode='play';
+  panel.classList.add('hidden');
+  newLevel(1); playing=true;
+});
+hintBtn.addEventListener('click',function(){
+  if(!playing||!grid||hints<=0) return;
+  var free=[];
+  for(var r=0;r<rows;r++) for(var c=0;c<cols;c++)
+    if(grid[r][c]&&rayClearOn(grid,cols,rows,c,r,grid[r][c].d)) free.push([c,r]);
+  if(!free.length) return;
+  var pick=free[Math.floor(Math.random()*free.length)];
+  hintMark={c:pick[0],r:pick[1],until:performance.now()+1600};
+  hints--; updateHUD();
+});
+window.addEventListener('resize',fit);
+document.addEventListener('gamelanguagechange',refreshTexts);
+newLevel(1);
+refreshTexts();
+requestAnimationFrame(draw);
+})();
 </script>
 <script>
 /* Lilly Games platform: player registration, play counter, ad slot */
