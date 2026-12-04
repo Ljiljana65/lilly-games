@@ -307,7 +307,7 @@ function refreshTexts(){
   resetBtn.textContent=T('reset');
   updateHUD(); setPanel();
 }
-/* Draw one snake: a thick rounded trail through its cell centres with an
+/* Draw one snake: a slim rounded trail through its cell centres with an
    arrowhead at the head cell, pointing along the piece's direction. */
 function drawPiece(p,ox,oy,color,alpha,glow){
   var cells=p.cells, i;
@@ -316,7 +316,7 @@ function drawPiece(p,ox,oy,color,alpha,glow){
   ctx.lineCap='round'; ctx.lineJoin='round';
   if(glow){
     ctx.strokeStyle='rgba(255,209,102,'+glow+')';
-    ctx.lineWidth=cell*0.78;
+    ctx.lineWidth=cell*0.45;
     ctx.beginPath();
     for(i=0;i<cells.length;i++){
       var gx=(cells[i][0]+0.5)*cell+ox, gy=(cells[i][1]+0.5)*cell+oy;
@@ -326,7 +326,7 @@ function drawPiece(p,ox,oy,color,alpha,glow){
     ctx.stroke();
   }
   ctx.strokeStyle='rgba(0,0,0,0.28)';
-  ctx.lineWidth=cell*0.68;
+  ctx.lineWidth=cell*0.39;
   ctx.beginPath();
   for(i=0;i<cells.length;i++){
     var ux=(cells[i][0]+0.5)*cell+ox, uy=(cells[i][1]+0.5)*cell+oy;
@@ -335,7 +335,7 @@ function drawPiece(p,ox,oy,color,alpha,glow){
   if(cells.length===1) ctx.lineTo(ux,uy);
   ctx.stroke();
   ctx.strokeStyle=color;
-  ctx.lineWidth=cell*0.55;
+  ctx.lineWidth=cell*0.31;
   ctx.beginPath();
   for(i=0;i<cells.length;i++){
     var vx=(cells[i][0]+0.5)*cell+ox, vy=(cells[i][1]+0.5)*cell+oy;
@@ -348,9 +348,9 @@ function drawPiece(p,ox,oy,color,alpha,glow){
   var dx=DIRS[p.d][0], dy=DIRS[p.d][1], px=-dy, py=dx;
   ctx.fillStyle=color;
   ctx.beginPath();
-  ctx.moveTo(hx+dx*cell*0.52, hy+dy*cell*0.52);
-  ctx.lineTo(hx-dx*cell*0.08+px*cell*0.34, hy-dy*cell*0.08+py*cell*0.34);
-  ctx.lineTo(hx-dx*cell*0.08-px*cell*0.34, hy-dy*cell*0.08-py*cell*0.34);
+  ctx.moveTo(hx+dx*cell*0.46, hy+dy*cell*0.46);
+  ctx.lineTo(hx-dx*cell*0.04+px*cell*0.19, hy-dy*cell*0.04+py*cell*0.19);
+  ctx.lineTo(hx-dx*cell*0.04-px*cell*0.19, hy-dy*cell*0.04-py*cell*0.19);
   ctx.closePath(); ctx.fill();
   ctx.restore();
 }
