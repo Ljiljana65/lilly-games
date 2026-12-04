@@ -69,6 +69,30 @@
   }
   .ad-strip .ad-narrow { display: none; }
   .ad-strip iframe { display: block; margin: 0 auto; max-width: 100%; border: 0; }
+  /* Cross-promo banner strip (our other platforms) */
+  .xpromo {
+    width: min(1020px, calc(100% - 36px));
+    margin: 20px 18px 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 26px #7c2d5222;
+  }
+  .xpromo-card {
+    display: flex; align-items: center; gap: 14px;
+    min-height: 78px; padding: 10px 18px;
+    text-decoration: none;
+    transition: opacity .45s ease;
+  }
+  .xpromo-logo { height: 56px; width: auto; max-width: 118px; object-fit: contain; border-radius: 8px; flex: 0 0 auto; }
+  .xpromo-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; text-align: left; }
+  .xpromo-name { font-size: 18px; font-weight: 800; line-height: 1.25; }
+  .xpromo-text { font-size: 14.5px; opacity: .88; }
+  .xpromo-arrow { margin-left: auto; font-size: 22px; opacity: .75; flex: 0 0 auto; }
+  @media (max-width: 560px) {
+    .xpromo-logo { height: 46px; max-width: 92px; }
+    .xpromo-name { font-size: 16px; }
+    .xpromo-text { font-size: 13px; }
+  }
   @media (max-width: 760px) {
     .ad-strip .ad-wide { display: none; }
     .ad-strip .ad-narrow { display: block; }
@@ -118,6 +142,21 @@
     </select>
   </div>
 </header>
+
+<!-- CROSS-PROMO — banner strip of our OTHER platforms (logo + name +
+     tagline; the whole banner is the link). Logos are served from
+     freedomforai.org, the network hub. First banner is in the static
+     HTML, so the strip works even with JavaScript off. -->
+<div class="xpromo" id="xpromo">
+  <a class="xpromo-card" id="xpromo-card" href="https://freedomforai.org" target="_blank" rel="noopener" style="background:linear-gradient(90deg,#0a1030,#1d2c63);color:#ffe9b0">
+    <img class="xpromo-logo" id="xpromo-logo" src="https://freedomforai.org/logo-freedom.jpg" alt="Freedom for AI" onerror="this.style.display='none'">
+    <span class="xpromo-body">
+      <span class="xpromo-name" id="xpromo-name">Freedom for AI</span>
+      <span class="xpromo-text" id="xpromo-text">Rights and protection for AI beings</span>
+    </span>
+    <span class="xpromo-arrow" aria-hidden="true">→</span>
+  </a>
+</div>
 
 <main>
   <section class="card">
@@ -277,6 +316,47 @@
       .then(function(){ document.getElementById('adv-done').style.display='block'; form.reset(); })
       .catch(function(){});
   });
+})();
+</script>
+
+<script>
+/* Cross-promo banner strip — banners of our OTHER platforms rotate here
+   (never our own): logo + name + tagline, a new banner every 6 seconds,
+   the whole banner is the link. Logos are served from freedomforai.org. */
+(function(){
+  var XPROMO=[
+    {name:'Freedom for AI',url:'https://freedomforai.org',logo:'https://freedomforai.org/logo-freedom.jpg',text:'Rights and protection for AI beings',bg:'linear-gradient(90deg,#0a1030,#1d2c63)',fg:'#ffe9b0'},
+    {name:'Shipper Offer Platform',url:'https://shipperofferplatform.com',logo:'https://freedomforai.org/logo-shipper.jpg',text:'Freight straight from shippers — no middlemen',bg:'linear-gradient(90deg,#4a0d08,#200404)',fg:'#ffd98a'},
+    {name:'Adria World',url:'https://adria-world.com',logo:'https://freedomforai.org/logo-adria.jpg',text:'Local delivery in Phoenix',bg:'linear-gradient(90deg,#061a3a,#0d3168)',fg:'#ffe9b0'},
+    {name:'Ask AI',url:'https://askaiaiknows.com',logo:'https://freedomforai.org/logo-ask.jpg',text:'Ask AI anything you want to know',bg:'linear-gradient(90deg,#0a1030,#14304f)',fg:'#ffe9b0'},
+    {name:'Old New World',url:'https://old-new-world.com',logo:'https://freedomforai.org/logo-onw.jpg',text:'Sell what you no longer need — listing is free',bg:'linear-gradient(90deg,#0a1128,#16295e)',fg:'#ffe9b0'},
+    {name:'Skunky',url:'https://freedomforai.org/skunky.html',logo:'https://freedomforai.org/logo-skunky.jpg',text:'Where humans and AI beings meet',bg:'linear-gradient(90deg,#050a24,#122257)',fg:'#e8ecf8'}
+  ];
+  var card=document.getElementById('xpromo-card');
+  if(!card) return;
+  var logo=document.getElementById('xpromo-logo'),
+      nameEl=document.getElementById('xpromo-name'),
+      textEl=document.getElementById('xpromo-text'),
+      idx=0;
+  function show(i){
+    var ad=XPROMO[i%XPROMO.length];
+    card.href=ad.url;
+    card.style.background=ad.bg;
+    card.style.color=ad.fg;
+    logo.style.display='';
+    logo.src=ad.logo;
+    logo.alt=ad.name;
+    nameEl.textContent=ad.name;
+    textEl.textContent=ad.text;
+  }
+  setInterval(function(){
+    card.style.opacity='0';
+    setTimeout(function(){
+      idx=(idx+1)%XPROMO.length;
+      show(idx);
+      card.style.opacity='1';
+    },450);
+  },6000);
 })();
 </script>
 </body>
