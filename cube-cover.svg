@@ -1,31 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#eaf4ff"/>
-      <stop offset="1" stop-color="#cfe4fb"/>
+      <stop offset="0" stop-color="#f4faff"/>
+      <stop offset="1" stop-color="#dcecfb"/>
     </linearGradient>
-    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#2456a6"/>
     </marker>
-    <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+    <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#1faa59"/>
     </marker>
-    <marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+    <marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#e5484d"/>
     </marker>
   </defs>
   <rect width="400" height="300" fill="url(#bg)"/>
-  <!-- cube: top, left, right faces -->
   <polygon points="200,38 322,100 200,162 78,100" fill="#ffffff" stroke="#9db8dd" stroke-width="3" stroke-linejoin="round"/>
-  <polygon points="78,100 200,162 200,278 78,216" fill="#eef4ff" stroke="#9db8dd" stroke-width="3" stroke-linejoin="round"/>
-  <polygon points="200,162 322,100 322,216 200,278" fill="#dde9fb" stroke="#9db8dd" stroke-width="3" stroke-linejoin="round"/>
-  <!-- arrows on top face -->
-  <polyline points="120,96 168,72 216,96" fill="none" stroke="#2456a6" stroke-width="6" stroke-linecap="round" marker-end="url(#ah)"/>
-  <polyline points="262,128 226,110 226,84" fill="none" stroke="#2456a6" stroke-width="6" stroke-linecap="round" marker-end="url(#ah)"/>
-  <!-- arrows on left face -->
-  <polyline points="104,196 104,150 142,168" fill="none" stroke="#2456a6" stroke-width="6" stroke-linecap="round" marker-end="url(#ah)"/>
-  <polyline points="168,240 130,220 168,200" fill="none" stroke="#e5484d" stroke-width="6" stroke-linecap="round" marker-end="url(#ahr)"/>
-  <!-- arrows on right face -->
-  <polyline points="238,196 276,176 276,222" fill="none" stroke="#2456a6" stroke-width="6" stroke-linecap="round" marker-end="url(#ah)"/>
-  <polyline points="238,240 292,212" fill="none" stroke="#1faa59" stroke-width="7" stroke-linecap="round" marker-end="url(#ahg)"/>
+  <polygon points="78,100 200,162 200,278 78,216" fill="#f4f9ff" stroke="#9db8dd" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="200,162 322,100 322,216 200,278" fill="#e9f2fd" stroke="#9db8dd" stroke-width="3" stroke-linejoin="round"/>
+  <!-- winding arrow paths, top face -->
+  <polyline points="104,98 140,78 176,98 212,76" fill="none" stroke="#2456a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+  <polyline points="150,128 186,108 222,128 258,106" fill="none" stroke="#2456a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+  <polyline points="282,116 252,100 268,84" fill="none" stroke="#2456a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+  <!-- winding arrow paths, left face -->
+  <polyline points="102,206 102,164 128,178 128,140" fill="none" stroke="#2456a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+  <polyline points="168,238 140,224 168,208 150,192" fill="none" stroke="#e5484d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ahr)"/>
+  <polyline points="94,132 118,146 142,132" fill="none" stroke="#2456a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+  <!-- winding arrow paths, right face -->
+  <polyline points="230,196 258,182 258,222 284,208" fill="none" stroke="#2456a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+  <polyline points="292,150 292,116 268,132" fill="none" stroke="#2456a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+  <polyline points="226,244 262,226 296,242" fill="none" stroke="#1faa59" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ahg)"/>
 </svg>
