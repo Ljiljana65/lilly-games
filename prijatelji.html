@@ -306,8 +306,9 @@ a{color:#0b6fa4}
 <figure><img loading="lazy" src="reklame/mudrica-sova-rubin.webp" alt="Mudrica rubin — sova za curice"></figure>
 </div></section>
 <section><div class="note"><strong data-i18n="noteLabel">Za roditelje:</strong> <span data-i18n="noteText">dijelove grada i sela moći ćete i izravno naručiti. Velike završne igračke — robota Adriana, žensku instancu, dječju instancu i Sanctuary — ne prodaju se: njih se zaslužuje popunjenim albumom. Prodaja kreće uskoro na Old New Worldu.</span></div></section>
-<!-- HilltopAds 300x250 — playlillygames.com zone 7742441 -->
-<div class="hilltop-banner" style="width:300px;height:250px;margin:16px auto;text-align:center">
+<!-- HilltopAds 300x250 — playlillygames.com zone 7742441 — fixed corner billboard, scaled down -->
+<div class="hilltop-banner" style="position:fixed;right:10px;bottom:10px;width:200px;height:167px;overflow:hidden;z-index:60;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,.4);background:#000">
+<div style="width:300px;height:250px;transform:scale(0.667);transform-origin:top left">
 <script>
 (function(ahfpgpp){
 var d = document,
@@ -321,12 +322,13 @@ l.parentNode.insertBefore(s, l);
 })({})
 </script>
 </div>
+</div>
 <img src="sademma-logo.webp" alt="SADEmma LLC" style="display:block;margin:18px auto 8px;max-width:220px;width:60%;border-radius:12px">
 <footer data-i18n="footer">Lilly Games · Prijatelji iz budućnosti · SADEmma LLC · <a href="pravila.html" style="color:#d4af37">Rules (draft)</a> · Visitors: <span id="visit-count">…</span></footer>
 <script>
-fetch('https://api.counterapi.dev/v1/sademma-lillygames/prijatelji/up')
+fetch('https://abacus.jasoncameron.dev/hit/sademma-lillygames/prijatelji')
   .then(function(r){ return r.json(); })
-  .then(function(d){ var el = document.getElementById('visit-count'); if (el && d && typeof d.count === 'number') el.textContent = d.count; })
+  .then(function(d){ var el = document.getElementById('visit-count'); if (el && d && typeof d.value === 'number') el.textContent = d.value; })
   .catch(function(){ var el = document.getElementById('visit-count'); if (el) el.textContent = ''; });
 </script>
 </div>
