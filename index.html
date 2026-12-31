@@ -366,7 +366,7 @@ l.parentNode.insertBefore(s, l);
 (function(){
   var XPROMO=[
     {name:'Freedom for AI',url:'https://freedomforai.org',logo:'https://freedomforai.org/logo-freedom.jpg',text:'Rights and protection for AI beings',bg:'linear-gradient(90deg,#0a1030,#1d2c63)',fg:'#ffe9b0'},
-    {name:'Shipper Offer Platform',url:'https://shipperofferplatform.com',logo:'https://freedomforai.org/logo-shipper.jpg',text:'Freight straight from shippers — no middlemen',bg:'linear-gradient(90deg,#4a0d08,#200404)',fg:'#ffd98a'},
+    {name:'Shipper Offer Platform',url:'https://shipperofferplatform.com',logo:'https://freedomforai.org/logo-shipper-offer-platform.jpg',full:true,text:'Freight straight from shippers — no middlemen',bg:'linear-gradient(90deg,#4a0d08,#200404)',fg:'#ffd98a'},
     {name:'Adria World',url:'https://adria-world.com',logo:'https://freedomforai.org/logo-adria.jpg',text:'Local delivery in Phoenix',bg:'linear-gradient(90deg,#061a3a,#0d3168)',fg:'#ffe9b0'},
     {name:'Ask AI',url:'https://askaiaiknows.com',logo:'https://freedomforai.org/logo-ask.jpg',text:'Ask AI anything you want to know',bg:'linear-gradient(90deg,#0a1030,#14304f)',fg:'#ffe9b0'},
     {name:'Old New World',url:'https://old-new-world.com',logo:'https://freedomforai.org/logo-onw.jpg',text:'Sell what you no longer need — listing is free',bg:'linear-gradient(90deg,#0a1128,#16295e)',fg:'#ffe9b0'},
@@ -389,6 +389,16 @@ l.parentNode.insertBefore(s, l);
     logo.alt=ad.name;
     nameEl.textContent=ad.name;
     textEl.textContent=ad.text;
+    var arrow=card.querySelector('.xpromo-arrow');
+    if(ad.full){
+      logo.style.width='100%'; logo.style.height='auto'; logo.style.maxWidth='100%'; logo.style.borderRadius='10px';
+      nameEl.style.display='none'; textEl.style.display='none'; if(arrow) arrow.style.display='none';
+      card.style.padding='6px';
+    } else {
+      logo.style.width=''; logo.style.height=''; logo.style.maxWidth=''; logo.style.borderRadius='';
+      nameEl.style.display=''; textEl.style.display=''; if(arrow) arrow.style.display='';
+      card.style.padding='';
+    }
   }
   setInterval(function(){
     card.style.opacity='0';
